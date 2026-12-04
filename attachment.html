@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亲密关系依恋类型测试</title>
+  <style>
+    :root {
+      --bg: #f7f1f2;
+      --card: #fcf9f9;
+      --primary: #b57c82;
+      --primary-deep: #966167;
+      --primary-soft: #efe2e4;
+      --border: #e6d8da;
+      --text: #3a3335;
+      --muted: #73686b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+      line-height: 1.65;
+    }
+    .container { max-width: 540px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--primary-deep);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .progress-wrap {
+      height: 6px;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 6px 20px rgba(145, 102, 108, 0.08);
+      border: 1px solid var(--border);
+    }
+    .q-index {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--primary-deep);
+      margin-bottom: 8px;
+    }
+    .q-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .option {
+      width: 100%;
+      text-align: left;
+      background: #f5ecee;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option:hover, .option:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .result-box { display: none; }
+    .tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .result-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .result-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .scores {
+      background: #f5ecee;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .btn-row { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-deep);
+    }
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div id="leftNav">
+        <a class="nav-btn" href="./index.html">← 返回测试合集</a>
+      </div>
+      <span id="stepText" style="color:var(--muted);">第 1 / 10 题</span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="card" id="quizBox">
+      <div class="q-index" id="qIndex">QUESTION 01</div>
+      <div class="q-title" id="qTitle"></div>
+      <div id="optionsBox"></div>
+    </div>
+
+    <div class="card result-box" id="resultBox">
+      <span class="tag">测试结果</span>
+      <div class="result-title" id="resTitle"></div>
+      <p class="result-desc" id="resDesc"></p>
+      <div class="scores" id="resScores"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="restartQuiz()">重新测试</button>
+        <a class="btn btn-primary" href="./index.html">回合集挑下一个</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 维度：anx = 焦虑维度，avo = 回避维度
+    const questions = [
+      {
+        q: "对方回消息比平时慢了几个小时，你的第一反应更接近？",
+        opts: [
+          { text: "可能是在忙，先做自己的事，等有空自然会回", anx: 0, avo: 0 },
+          { text: "心里有点嘀咕，忍不住想是不是哪里说错话了", anx: 2, avo: 0 },
+          { text: "其实也挺好，正好有自己的独处空间", anx: 0, avo: 2 },
+          { text: "表面装作不在意，心里却反复猜测和抗拒靠近", anx: 2, avo: 2 }
+        ]
+      },
+      {
+        q: "当你们产生分歧或冷战时，你通常更倾向于：",
+        opts: [
+          { text: "等情绪平复后，坦诚沟通把事情说开", anx: 0, avo: 0 },
+          { text: "很想立刻聊清楚，怕拖久了感情变淡", anx: 2, avo: 0 },
+          { text: "先躲起来消化，不太喜欢被追问细节", anx: 0, avo: 2 },
+          { text: "既渴望被理解，又怕一靠近就再次受伤", anx: 2, avo: 2 }
+        ]
+      },
+      {
+        q: "在一段亲密关系里，你对“依赖”这件事的看法是？",
+        opts: [
+          { text: "互相依赖很正常，彼此独立又能互相托底", anx: 0, avo: 0 },
+          { text: "很需要被坚定选择和回应，安全感很依赖对方态度", anx: 2, avo: 0 },
+          { text: "尽量靠自己，过度依赖会让人觉得失去自由", anx: 0, avo: 2 },
+          { text: "想要被爱，但太依赖别人又会觉得没有底气", anx: 2, avo: 2 }
+        ]
+      },
+      {
+        q: "当对方对你特别热情、粘人时，你的感受通常是？",
+        opts: [
+          { text: "觉得被在意很温暖，也会给出舒服的回应", anx: 0, avo: 0 },
+          { text: "很开心，希望这种热度能一直保持下去", anx: 1, avo: 0 },
+          { text: "有点喘不过气，想要退半步留出呼吸感", anx: 0, avo: 2 },
+          { text: "一边心动一边紧绷，担心热情只是暂时的", anx: 2, avo: 1 }
+        ]
+      },
+      {
+        q: "你平时更容易向伴侣暴露脆弱或真实想法吗？",
+        opts: [
+          { text: "比较自然，觉得真实比完美更重要", anx: 0, avo: 0 },
+          { text: "容易全盘托出，有时说完又会后悔自己太敏感", anx: 2, avo: 0 },
+          { text: "很少主动说，习惯自己扛过去再说", anx: 0, avo: 2 },
+          { text: "犹豫很久才会说一点点，随时准备收回", anx: 1, avo: 2 }
+        ]
+      },
+      {
+        q: "关系进入稳定期后，你最容易在意什么？",
+        opts: [
+          { text: "日常的默契、共同成长和彼此尊重", anx: 0, avo: 0 },
+          { text: "对方的关注度是否下降、心里还有没有自己", anx: 2, avo: 0 },
+          { text: "个人边界是否被侵犯，有没有足够私人时间", anx: 0, avo: 2 },
+          { text: "越靠近越害怕失去，或者突然想抽离", anx: 2, avo: 2 }
+        ]
+      },
+      {
+        q: "如果对方提出周末各自安排活动，你会：",
+        opts: [
+          { text: "很赞成，各有各的精彩，晚上再分享", anx: 0, avo: 0 },
+          { text: "有点失落，还是更想一起度过", anx: 1, avo: 0 },
+          { text: "求之不得，觉得这样最轻松自在", anx: 0, avo: 2 },
+          { text: "嘴上说好，心里却在琢磨对方是不是疏远了", anx: 2, avo: 1 }
+        ]
+      },
+      {
+        q: "当对方最近状态低迷、压力很大时，你更常怎么陪着？",
+        opts: [
+          { text: "视对方需要来陪伴，愿意听倾诉也尊重安静", anx: 0, avo: 0 },
+          { text: "很想帮上忙或安抚对方，怕自己做得不够好", anx: 2, avo: 0 },
+          { text: "给对方留出空间，不太擅长过度情绪介入", anx: 0, avo: 2 },
+          { text: "想靠近又怕触碰雷区，有时显得有些拘谨", anx: 1, avo: 2 }
+        ]
+      },
+      {
+        q: "收到对方突如其来的惊喜或格外温柔的关心时，你内心更接近？",
+        opts: [
+          { text: "很开心也很踏实，会真诚地表达感谢", anx: 0, avo: 0 },
+          { text: "心里甜滋滋的，希望以后也能一直这样被偏爱", anx: 1, avo: 0 },
+          { text: "稍微有点不自在，不太习惯太浓烈的好意", anx: 0, avo: 2 },
+          { text: "既感动又隐隐不安，总觉得好东西不太长久", anx: 2, avo: 1 }
+        ]
+      },
+      {
+        q: "整体来说，你在亲密关系中的常态更像？",
+        opts: [
+          { text: "松弛、信任，遇到问题愿意一起面对", anx: 0, avo: 0 },
+          { text: "敏感、投入，容易把小细节放大", anx: 2, avo: 0 },
+          { text: "冷静、克制，习惯保持一定安全距离", anx: 0, avo: 2 },
+          { text: "矛盾、拉扯，在靠近与防备之间反复横跳", anx: 2, avo: 2 }
+        ]
+      }
+    ];
+
+    const profiles = {
+      secure: {
+        title: "安全型依恋（Secure）",
+        desc: "你在亲密关系中既有清晰的自我边界，也愿意真诚靠近他人。面对波动时不容易过度内耗，既能享受陪伴，也能安心独处，是关系里比较稳固的压舱石。"
+      },
+      anxious: {
+        title: "焦虑型依恋（Anxious）",
+        desc: "你对关系中的温度和回应格外敏锐，在乎对方是否坚定选择你。当信号不明朗时容易多想或寻求确认；学会把感受温柔地表达出来，而不是独自猜测，会让你轻松很多。"
+      },
+      avoidant: {
+        title: "回避型依恋（Dismissive-Avoidant）",
+        desc: "你很看重独立与掌控感，习惯自己消化情绪，面对过度的亲密或压力时容易退回自己的壳里。适度向信任的人敞开一小扇窗，并不会削弱你的独立。"
+      },
+      fearful: {
+        title: "恐惧-回避型依恋（Fearful-Avoidant / 混乱型）",
+        desc: "你在“渴望亲近”和“害怕受伤/被困住”之间常常感到拉扯。既想被深深理解，又容易在靠近时升起防备。慢一点、看清对方的实际行动，给自己和关系留出缓冲时间会很有帮助。"
+      }
+    };
+
+    let current = 0;
+    let anxScore = 0;
+    let avoScore = 0;
+    // 记录每道题选中的选项分值，便于返回上一题时精确撤回
+    const historyScores = [];
+
+    function renderLeftNav() {
+      const leftNav = document.getElementById("leftNav");
+      if (current === 0) {
+        leftNav.innerHTML = `<a class="nav-btn" href="./index.html">← 返回测试合集</a>`;
+      } else {
+        leftNav.innerHTML = `<button class="nav-btn" onclick="prevQuestion()">← 上一题</button>`;
+      }
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      const num = String(current + 1).padStart(2, "0");
+      renderLeftNav();
+      document.getElementById("stepText").textContent = `第 ${current + 1} / ${questions.length} 题`;
+      document.getElementById("progressBar").style.width = `${(current / questions.length) * 100}%`;
+      document.getElementById("qIndex").textContent = `QUESTION ${num}`;
+      document.getElementById("qTitle").textContent = item.q;
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      item.opts.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = opt.text;
+        btn.onclick = () => pickOption(opt.anx, opt.avo);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickOption(anx, avo) {
+      historyScores[current] = { anx, avo };
+      anxScore += anx;
+      avoScore += avo;
+      current++;
+      if (current < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (current <= 0) return;
+      current--;
+      const last = historyScores[current];
+      if (last) {
+        anxScore -= last.anx;
+        avoScore -= last.avo;
+      }
+      renderQuestion();
+    }
+
+    function showResult() {
+      document.getElementById("leftNav").innerHTML = `<a class="nav-btn" href="./index.html">← 返回测试合集</a>`;
+      document.getElementById("progressBar").style.width = "100%";
+      document.getElementById("stepText").textContent = "已完成";
+      document.getElementById("quizBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+
+      const highAnx = anxScore >= 7;
+      const highAvo = avoScore >= 7;
+
+      let key = "secure";
+      if (highAnx && highAvo) key = "fearful";
+      else if (highAnx) key = "anxious";
+      else if (highAvo) key = "avoidant";
+
+      const p = profiles[key];
+      document.getElementById("resTitle").textContent = p.title;
+      document.getElementById("resDesc").textContent = p.desc;
+      document.getElementById("resScores").textContent =
+        `倾向参考：依恋焦虑指数 ${anxScore} 分 · 依恋回避指数 ${avoScore} 分（仅供趣味与自我觉察参考）`;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      anxScore = 0;
+      avoScore = 0;
+      historyScores.length = 0;
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("quizBox").style.display = "block";
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
