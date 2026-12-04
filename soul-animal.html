@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测测你的灵魂“动物塑” | 15题深度性格测试</title>
+    <style>
+        :root {
+            /* 莫兰迪色系变量 */
+            --primary: #9e7b77;          /* 莫兰迪干枯玫瑰/豆沙粉 */
+            --primary-hover: #866561;    /* 悬停深暖棕 */
+            --secondary: #7e8d85;        /* 莫兰迪灰豆绿 */
+            --bg-gradient: linear-gradient(135deg, #e8e0de 0%, #d4dce0 100%); /* 烟灰粉到雾霾蓝渐变 */
+            --card-bg: rgba(252, 250, 248, 0.94); /* 燕麦奶白 */
+            --sub-card-bg: #f4f0ed;      /* 浅暖灰底色 */
+            --text-main: #4a4746;        /* 暖炭灰主文字 */
+            --text-sub: #847f7d;         /* 浅灰褐辅助文字 */
+            --accent-bg: #efe6e4;        /* 淡藕粉高亮背景 */
+            --border-color: #e2dcd8;     /* 柔和边框线 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 26px;
+            box-shadow: 0 20px 45px rgba(92, 83, 80, 0.08);
+            padding: 38px 30px;
+            transition: all 0.3s ease;
+        }
+
+        /* 首页样式 */
+        .intro-screen {
+            text-align: center;
+        }
+
+        .emoji-banner {
+            font-size: 40px;
+            margin-bottom: 18px;
+            letter-spacing: 6px;
+            filter: saturate(0.85);
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            color: #3d3938;
+        }
+
+        .subtitle {
+            font-size: 14.5px;
+            color: var(--text-sub);
+            line-height: 1.75;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 16px 24px;
+            background: var(--primary);
+            color: #fcfaf8;
+            border: none;
+            border-radius: 14px;
+            font-size: 15.5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(158, 123, 119, 0.25);
+            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(134, 101, 97, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* 答题页样式 */
+        .quiz-screen, .result-screen {
+            display: none;
+        }
+
+        .progress-wrapper {
+            margin-bottom: 26px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+            background: #e6e1dd;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #b59894, var(--primary));
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .question-title {
+            font-size: 18.5px;
+            font-weight: 700;
+            line-height: 1.55;
+            margin-bottom: 24px;
+            min-height: 56px;
+            color: #3d3938;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            background: var(--sub-card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 14.5px;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: var(--accent-bg);
+            color: #3d3938;
+        }
+
+        /* 已选选项高亮样式 */
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--accent-bg);
+            color: #3d3938;
+            font-weight: 600;
+            box-shadow: inset 0 0 0 1px var(--primary);
+        }
+
+        .nav-footer {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prev-btn {
+            background: var(--sub-card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .prev-btn:hover {
+            border-color: var(--primary);
+            background: var(--accent-bg);
+            color: var(--primary-hover);
+        }
+
+        .nav-tip {
+            font-size: 12.5px;
+            color: var(--text-sub);
+        }
+
+        /* 结果页样式 */
+        .result-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: var(--accent-bg);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .animal-icon {
+            font-size: 68px;
+            margin: 8px 0;
+            display: block;
+            filter: saturate(0.9);
+        }
+
+        .animal-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: #3d3938;
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: #e7ece9;
+            color: #5b6962;
+            font-size: 12.5px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .result-card {
+            background: var(--sub-card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .result-card h3 {
+            font-size: 14.5px;
+            color: #3d3938;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-card p {
+            font-size: 14px;
+            color: #635e5c;
+            line-height: 1.75;
+        }
+
+        .match-box {
+            display: flex;
+            justify-content: space-between;
+            background: var(--accent-bg);
+            border: 1px solid #e3d5d2;
+            padding: 15px 18px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .match-item span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 3px;
+        }
+
+        .match-item strong {
+            color: var(--primary-hover);
+            font-size: 14.5px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+            margin-top: 10px;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-bg);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. 欢迎页 -->
+    <div class="intro-screen" id="introScreen">
+        <div class="emoji-banner">🦊🐰🦫🐕‍🦺🐱🐺</div>
+        <h1>测测你的灵魂“动物塑”</h1>
+        <p class="subtitle">每个人内心都住着一种动物。在社交、独处与面对未知时，你的本能反应暴露了你的真实底色。<br>共 15 道精选情境题，解锁你的专属动物人格。</p>
+        <button class="btn" onclick="startQuiz()">开始探索本我</button>
+    </div>
+
+    <!-- 2. 答题页 -->
+    <div class="quiz-screen" id="quizScreen">
+        <div class="progress-wrapper">
+            <div class="progress-info">
+                <span id="questionCounter">问题 1 / 15</span>
+                <span id="progressPercent">7%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="question-title" id="questionText">题目加载中...</div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="nav-footer">
+            <button class="prev-btn" id="prevBtn" onclick="prevQuestion()" style="display: none;">← 返回上一题</button>
+            <span class="nav-tip" id="navTip">支持返回修改已选答案</span>
+        </div>
+    </div>
+
+    <!-- 3. 结果页 -->
+    <div class="result-screen" id="resultScreen">
+        <div class="result-header">
+            <span class="result-badge">你的灵魂动物塑</span>
+            <span class="animal-icon" id="resIcon">🦊</span>
+            <h2 class="animal-name" id="resName">赤狐 (Red Fox)</h2>
+            <div class="tags" id="resTags"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>✨ 灵魂底色解析</h3>
+            <p id="resDesc"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>💡 社交与亲密关系状态</h3>
+            <p id="resSocial"></p>
+        </div>
+
+        <div class="match-box">
+            <div class="match-item">
+                <span>灵魂共振搭档</span>
+                <strong id="resBestMatch"></strong>
+            </div>
+            <div class="match-item" style="text-align: right;">
+                <span>潜藏天赋</span>
+                <strong id="resTalent"></strong>
+            </div>
+        </div>
+
+        <button class="btn" onclick="copyResult()">复制测试结果分享给朋友</button>
+        <button class="btn btn-outline" onclick="restartQuiz()">重新测试</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. 周五晚上终于结束了一周的忙碌，你最理想的充电方式是？",
+            options: [
+                { text: "约上三五好友去聚餐、探店或小酌，在热闹中释放压力", score: { E: 2, T: 0, J: 0, C: -1 } },
+                { text: "一个人窝在家里看电影、吃零食、发呆，谁也别找我", score: { E: -2, T: 0, J: 0, C: 1 } },
+                { text: "和一两个最知心的朋友安静地散步或深聊", score: { E: -1, T: -1, J: 0, C: 0 } },
+                { text: "复盘本周进度，顺便把周末的待办清单列好", score: { E: -1, T: 1, J: 2, C: 0 } }
+            ]
+        },
+        {
+            q: "2. 走进一个全是陌生人的社交场合，你的第一反应是？",
+            options: [
+                { text: "露出灿烂笑容，主动找看起来有趣的人破冰聊天", score: { E: 2, T: -1, J: 0, C: -1 } },
+                { text: "先找个安静角落待着，默默吃点小零食顺便观察全场", score: { E: -2, T: 0, J: 0, C: 2 } },
+                { text: "精准锁定核心人物，大方得体地建立有效联系", score: { E: 1, T: 2, J: 1, C: 0 } },
+                { text: "有点小紧张，希望赶紧遇到熟人或者有人来主动带带我", score: { E: -2, T: -1, J: 0, C: -2 } }
+            ]
+        },
+        {
+            q: "3. 朋友深夜找你倾诉感情或工作上的糟心事，你通常会？",
+            options: [
+                { text: "立刻共情，陪Ta一起吐槽生气，提供满满的情绪价值", score: { E: 1, T: -2, J: 0, C: -1 } },
+                { text: "冷静倾听后，帮Ta分析问题根源并给出几条可行建议", score: { E: 0, T: 2, J: 1, C: 0 } },
+                { text: "温柔地陪在旁边顺毛安抚，让Ta知道无论怎样都有我在", score: { E: -1, T: -2, J: 0, C: 0 } },
+                { text: "淡定听完并拍拍Ta：“天大的事睡一觉再说，先吃顿好的”", score: { E: 0, T: 0, J: -1, C: 2 } }
+            ]
+        },
+        {
+            q: "4. 计划一次期待已久的旅行，你的风格更接近哪一种？",
+            options: [
+                { text: "提前做好详细攻略，精确到每天的交通、餐厅和备选方案", score: { E: 0, T: 1, J: 2, C: -1 } },
+                { text: "只订好机票和酒店，剩下的全凭当天心情随缘探索", score: { E: 0, T: 0, J: -2, C: 2 } },
+                { text: "定几个必打卡的核心目标，留出足够自由漫步的弹性时间", score: { E: 0, T: 1, J: 0, C: 0 } },
+                { text: "只要同行的人对味，去哪里、怎么玩我都开心！", score: { E: 2, T: -2, J: -1, C: 0 } }
+            ]
+        },
+        {
+            q: "5. 团队合作中突然出现一个棘手的突发状况，你会？",
+            options: [
+                { text: "本能地站出来统筹大局，快速分配任务稳住局面", score: { E: 1, T: 2, J: 2, C: 0 } },
+                { text: "迅速在脑海里推演各种可能性，找到最巧的破局点", score: { E: -1, T: 2, J: 0, C: 0 } },
+                { text: "先给大家加油打气，确保团队士气不低落", score: { E: 2, T: -2, J: 0, C: -1 } },
+                { text: "天塌下来有高个子顶着，不慌不忙把手头能做的先做好", score: { E: -1, T: 0, J: 0, C: 2 } }
+            ]
+        },
+        {
+            q: "6. 别人对你的第一印象，往往与真实的你有什么反差？",
+            options: [
+                { text: "看起来软萌乖巧很好欺负，其实心里很有主见和原则", score: { E: -1, T: -1, J: 1, C: -1 } },
+                { text: "看起来总是笑眯眯没心没肺，其实心思比谁都细腻敏感", score: { E: 2, T: -1, J: 0, C: -2 } },
+                { text: "看起来很高冷难以接近，熟了之后才发现其实很逗比", score: { E: -1, T: 1, J: 0, C: 0 } },
+                { text: "没什么反差，我表现出来的就是我真实、随性的样子", score: { E: 0, T: 0, J: -1, C: 2 } }
+            ]
+        },
+        {
+            q: "7. 面对一个很难的任务或突发变故，你的心态通常是？",
+            options: [
+                { text: "越有挑战越兴奋，制定严密计划一步步把它拿下", score: { E: 1, T: 2, J: 2, C: -1 } },
+                { text: "表面云淡风轻，暗地里默默蓄力，不鸣则已一鸣惊人", score: { E: -2, T: 1, J: 1, C: 0 } },
+                { text: "“行吧，来都来了”，情绪毫无波澜，兵来将挡水来土掩", score: { E: -1, T: 0, J: -1, C: 3 } },
+                { text: "嘴上喊着好难好崩溃，但身体还是很诚实地努力去完成", score: { E: 1, T: -1, J: 0, C: -2 } }
+            ]
+        },
+        {
+            q: "8. 如果有人无意中冒犯了你的底线，你通常会怎么处理？",
+            options: [
+                { text: "当场直接挑明，不留情面地把界限划清楚", score: { E: 1, T: 2, J: 2, C: -1 } },
+                { text: "表面不动声色，心里默默把对方拉黑并逐渐疏远", score: { E: -2, T: 1, J: 0, C: 1 } },
+                { text: "用半开玩笑或高情商的方式点到为止，让对方自己领悟", score: { E: 1, T: 1, J: -1, C: 0 } },
+                { text: "容易内耗纠结很久，反复回想是不是自己哪里没做好", score: { E: -2, T: -2, J: 0, C: -2 } }
+            ]
+        },
+        {
+            q: "9. 在感情或亲密关系里，你最看重的是什么？",
+            options: [
+                { text: "精神同频与灵魂共鸣，能懂我奇奇怪怪的想法", score: { E: -1, T: -1, J: -1, C: 0 } },
+                { text: "绝对的忠诚、安全感与坚定不移的偏爱", score: { E: -1, T: -1, J: 2, C: -1 } },
+                { text: "舒服自在、不内耗，待在一起就算不说话也很安心", score: { E: -1, T: 0, J: -1, C: 2 } },
+                { text: "热烈真诚的互动，能一起探索世界、分享所有快乐", score: { E: 2, T: -1, J: -1, C: -1 } }
+            ]
+        },
+        {
+            q: "10. 逛街看到一件非常喜欢但价格超出预算的东西，你会？",
+            options: [
+                { text: "果断拿下！千金难买我开心，赚钱就是为了取悦自己", score: { E: 1, T: -2, J: -2, C: 0 } },
+                { text: "冷静走开，过三天如果还念念不忘再回来买", score: { E: -1, T: 2, J: 1, C: 1 } },
+                { text: "立刻打开手机比价、查测评，确认性价比最高再入手", score: { E: 0, T: 2, J: 2, C: 0 } },
+                { text: "纠结半天最后忍痛放下，回家后又隐隐有点惦记", score: { E: -1, T: -1, J: 0, C: -2 } }
+            ]
+        },
+        {
+            q: "11. 你平时发朋友圈或社交动态的频率和风格是？",
+            options: [
+                { text: "经常分享日常碎片、美食美景或搞笑瞬间，喜欢互动", score: { E: 2, T: -1, J: -1, C: -1 } },
+                { text: "偶尔发，通常是精心挑选的照片或有深度的感悟", score: { E: -1, T: 0, J: 1, C: 0 } },
+                { text: "懒得发，基本只看不评，主打一个安静潜水", score: { E: -2, T: 1, J: 0, C: 2 } },
+                { text: "发之前会反复斟酌文案和配图，发完还会偷偷看点赞", score: { E: -1, T: -1, J: 0, C: -2 } }
+            ]
+        },
+        {
+            q: "12. 当你感到极度疲惫或压力山大时，你最像哪种状态？",
+            options: [
+                { text: "找个隐蔽的角落或被窝蜷缩起来，拒绝一切外界打扰", score: { E: -2, T: -1, J: 0, C: -1 } },
+                { text: "变得比平时更冷静，开启高效解决问题的机器模式", score: { E: -1, T: 2, J: 2, C: 0 } },
+                { text: "急需找信任的人贴贴倾诉，把负面情绪倒出来就满血复活", score: { E: 2, T: -2, J: 0, C: -1 } },
+                { text: "直接躺平摆烂、泡个热水澡或大睡一觉，天大的事明天再说", score: { E: -1, T: 0, J: -2, C: 3 } }
+            ]
+        },
+        {
+            q: "13. 下列哪种自然景观最能让你感到内心平静与向往？",
+            options: [
+                { text: "阳光洒满的开阔草地或波光粼粼的金色海岸", score: { E: 2, T: -1, J: -1, C: 0 } },
+                { text: "暖阳下水草丰美的宁静河畔与温泉", score: { E: -1, T: 0, J: -1, C: 3 } },
+                { text: "开满野花的静谧森林与清澈小溪", score: { E: -1, T: -2, J: 0, C: -1 } },
+                { text: "静谧深邃的雪山冷杉林或璀璨星空下的旷野", score: { E: -2, T: 2, J: 1, C: 0 } }
+            ]
+        },
+        {
+            q: "14. 周末本来约好出门，结果对方临时放鸽子，你的第一反应是？",
+            options: [
+                { text: "暗自窃喜！太好了，终于可以名正言顺在家躺一整天了", score: { E: -2, T: 0, J: -1, C: 2 } },
+                { text: "有点小失落，但马上再约别的朋友或者自己去逛吃", score: { E: 2, T: -1, J: -1, C: 0 } },
+                { text: "虽然表面说“没关系”，但心里会有点委屈和小情绪", score: { E: -1, T: -2, J: 0, C: -2 } },
+                { text: "迅速调整日程，把原本留给约会的时间用来处理正事", score: { E: 0, T: 2, J: 2, C: 0 } }
+            ]
+        },
+        {
+            q: "15. 如果可以拥有一种超能力，你最希望是？",
+            options: [
+                { text: "瞬间移动，想去哪就去哪，不受任何规则束缚", score: { E: 1, T: 0, J: -2, C: 0 } },
+                { text: "读心术，一眼看穿别人真实想法，掌握所有信息差", score: { E: -1, T: 2, J: 1, C: 0 } },
+                { text: "绝对平静力场，任何焦虑和内耗都无法靠近自己", score: { E: -1, T: 0, J: -1, C: 3 } },
+                { text: "治愈之力，能抚平身边人和小动物的伤痛与难过", score: { E: 1, T: -2, J: 0, C: -1 } }
+            ]
+        }
+    ];
+
+    const resultsMap = {
+        "WOLF": {
+            icon: "🐺",
+            name: "西伯利亚狼 (Grey Wolf)",
+            tags: ["天生统帅", "清醒果断", "慕强且护短"],
+            desc: "你拥有极强的目标感与洞察力，习惯在混乱中迅速建立秩序。你不喜欢无意义的社交寒暄，但只要认定了一件事或一群人，就会展现出惊人的执行力与责任感。外表冷静克制，实则内心燃烧着不服输的野心。",
+            social: "在社交中自带气场，常扮演拿主意的“主心骨”角色。对外人界限分明，对真正走进内心的人却极其护短、忠诚度满分。",
+            match: "🦌 林间梅花鹿 / 🐶 金毛犬",
+            talent: "全局掌控与破局能力"
+        },
+        "FOX": {
+            icon: "🦊",
+            name: "赤狐 (Red Fox)",
+            tags: ["机敏灵动", "高情商玩家", "不被定义"],
+            desc: "你聪明、反应极快，对世界充满好奇心且极度讨厌一成不变的规则。你总能用最巧妙、最省力的方式解决问题，自带一种若即若离的神秘魅力。看似随性洒脱，实则心里跟明镜似的，谁也别想轻易套路你。",
+            social: "社交场合的氛围调节器，进退有度、幽默风趣。但你极度需要精神自由，一旦感觉被束缚就会本能地溜走。",
+            match: "🦉 雪鸮 / 🦫 卡皮巴拉",
+            talent: "极致洞察与应变天赋"
+        },
+        "SAMOYED": {
+            icon: "🐕‍🦺",
+            name: "萨摩耶 (Samoyed)",
+            tags: ["微笑天使", "纯真热血", "快乐永动机"],
+            desc: "你就像冬日里最明媚的阳光，自带治愈系笑容和用不完的热情。你对世界永远抱有善意与好奇，开心就大笑、难过也来得快去得快。你身上那股纯粹、不计较的少年感，总能瞬间融化周围人的防备。",
+            social: "天生的社交破冰船，无论走到哪里都能迅速带来欢声笑语。虽然偶尔有点小迷糊，但你的真诚就是最强必杀技。",
+            match: "🐰 垂耳兔 / 🐱 布偶猫",
+            talent: "纯粹感染力与快乐制造"
+        },
+        "GOLDEN": {
+            icon: "🐶",
+            name: "金毛寻回犬 (Golden Retriever)",
+            tags: ["暖心大白", "真诚可靠", "包容力满分"],
+            desc: "你拥有极强的共情力和责任感，总是愿意把善意与温暖传递给身边的人。比起单纯的玩乐，你更懂得如何实实在在地照顾好每个人的感受。虽然偶尔会因为太体贴而委屈自己，但你永远是大家最信赖的依靠。",
+            social: "团队里的粘合剂，和谁都能处得舒服自然。在亲密关系里忠诚专一，喜欢用实实在在的陪伴表达爱意。",
+            match: "🐱 布偶猫 / 🐺 西伯利亚狼",
+            talent: "情绪包容与团队凝聚力"
+        },
+        "DOLPHIN": {
+            icon: "🐬",
+            name: "瓶鼻海豚 (Bottlenose Dolphin)",
+            tags: ["浪漫自由", "灵感制造机", "灵魂玩家"],
+            desc: "你像大海一样充满活力与想象力，对新鲜事物永远保持赤子之心。你讨厌枯燥的条条框框，做决定更跟随内心的直觉与热爱。你身上有种天真的浪漫主义色彩，总能在平凡日常里发现闪闪发光的乐趣。",
+            social: "重度同频依赖者，遇到聊得来的人能从天亮聊到天黑，遇到无趣的人则一秒开启省电模式。",
+            match: "🦉 雪鸮 / 🦌 林间梅花鹿",
+            talent: "创造力与共情艺术"
+        },
+        "OWL": {
+            icon: "🦉",
+            name: "雪鸮 (Snowy Owl)",
+            tags: ["高冷智者", "深度思考", "外冷内热"],
+            desc: "你习惯站在高处冷静地俯瞰世界，拥有极强的独立思考能力和精神内核。你不喜欢凑热闹，比起广交朋友，你更享受独处时大脑高速运转的快感。你对自己要求极高，一旦锁定目标就会精准出击。",
+            social: "典型的“慢热型选手”，初期让人觉得高冷有距离感，但只要通过你的精神考验，就会发现你既讲义气又充满冷幽默。",
+            match: "🦊 赤狐 / 🐬 瓶鼻海豚",
+            talent: "战略眼光与深度专注"
+        },
+        "CAPYBARA": {
+            icon: "🦫",
+            name: "卡皮巴拉 (Capybara)",
+            tags: ["情绪极稳", "万事皆可佛", "人间松弛感"],
+            desc: "你是精神状态遥遥领先的“情绪稳定大师”。天塌下来你也能先淡定地喝口水、晒晒太阳，从不轻易被外界的焦虑和内卷带偏节奏。你拥有一种大道至简的通透感，顺其自然就是你最高级的人生哲学。",
+            social: "拥有极强的“万物兼容体质”，无论和什么性格的人待在一起都能和谐共处，自带让人瞬间安静下来的神奇魔力。",
+            match: "🦊 赤狐 / 🐰 垂耳兔",
+            talent: "顶级抗压与屏蔽内耗力"
+        },
+        "DEER": {
+            icon: "🦌",
+            name: "林间梅花鹿 (Sika Deer)",
+            tags: ["温柔坚定", "细腻敏锐", "治愈系守护"],
+            desc: "你拥有水一般温柔而坚韧的灵魂，表面文静柔和，内心却有着不容动摇的原则与底线。你能敏锐地捕捉到别人忽略的情绪细节，总在默默无闻中把事情安排得妥妥帖帖，是身边人最安心的避风港。",
+            social: "在一对一的深度交流中魅力最大。你不喜欢抢风头，却总能用恰到好处的温柔赢得所有人的信任。",
+            match: "🐺 西伯利亚狼 / 🐬 瓶鼻海豚",
+            talent: "极致共情与细节守护"
+        },
+        "RABBIT": {
+            icon: "🐰",
+            name: "垂耳兔 (Lop Rabbit)",
+            tags: ["软萌甜心", "共情力MAX", "慢热细节控"],
+            desc: "你有着一颗极其柔软、细腻且善良的心，对周围人的情绪变化有着雷达般的感知力。初见时你可能会有些害羞慢热，习惯缩在自己的安全区里观察；但一旦认定了信任的人，就会展现出无比粘人、真诚又可爱的一面。",
+            social: "重度“熟人话痨、生人社恐”患者。在亲密关系里极其用心，会默默记住对方随口提过的每一个小喜好。",
+            match: "🐕‍🦺 萨摩耶 / 🦫 卡皮巴拉",
+            talent: "细腻感知与温柔治愈力"
+        },
+        "CAT": {
+            icon: "🐱",
+            name: "布偶猫 (Ragdoll Cat)",
+            tags: ["灵魂艺术家", "傲娇柔软", "精神世界丰富"],
+            desc: "你的内心住着一个庞大而浪漫的宇宙，情感细腻、审美在线，对美与真诚有着近乎执着的追求。你像猫咪一样需要大量的独处时间来舔舐羽毛，虽然偶尔会陷入轻微内耗，但你独特的灵气与温柔无可替代。",
+            social: "极度看重第一眼直觉，喜欢的人会主动蹭蹭贴贴，不喜欢的人连眼神都懒得给一个。",
+            match: "🐶 金毛寻回犬 / 🐕‍🦺 萨摩耶",
+            talent: "审美感知与灵魂共鸣"
+        }
+    };
+
+    let currentQuestion = 0;
+    let userAnswers = []; // 存储每题选择的 option 对象
+    let selectedIndices = []; // 存储每题选择的选项下标，用于回显高亮
+    let currentResultText = "";
+
+    function startQuiz() {
+        document.getElementById("introScreen").style.display = "none";
+        document.getElementById("quizScreen").style.display = "block";
+        currentQuestion = 0;
+        userAnswers = [];
+        selectedIndices = [];
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const qData = questions[currentQuestion];
+        const total = questions.length;
+        const percent = Math.round(((currentQuestion + 1) / total) * 100);
+
+        document.getElementById("questionCounter").innerText = `问题 ${currentQuestion + 1} / ${total}`;
+        document.getElementById("progressPercent").innerText = `${percent}%`;
+        document.getElementById("progressFill").style.width = `${percent}%`;
+        document.getElementById("questionText").innerText = qData.q;
+
+        const optionsList = document.getElementById("optionsList");
+        optionsList.innerHTML = "";
+
+        qData.options.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            if (selectedIndices[currentQuestion] === idx) {
+                btn.classList.add("selected");
+            }
+            btn.innerText = opt.text;
+            btn.onclick = () => selectOption(opt, idx);
+            optionsList.appendChild(btn);
+        });
+
+        const prevBtn = document.getElementById("prevBtn");
+        const navTip = document.getElementById("navTip");
+        if (currentQuestion > 0) {
+            prevBtn.style.display = "inline-block";
+            navTip.innerText = "可修改本题选择";
+        } else {
+            prevBtn.style.display = "none";
+            navTip.innerText = "点击选项进入下一题";
+        }
+    }
+
+    function selectOption(optionObj, idx) {
+        userAnswers[currentQuestion] = optionObj;
+        selectedIndices[currentQuestion] = idx;
+
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+        } else {
+            calculateResult();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            renderQuestion();
+        }
+    }
+
+    function calculateResult() {
+        let E = 0, T = 0, J = 0, C = 0;
+
+        userAnswers.forEach(ans => {
+            E += ans.score.E;
+            T += ans.score.T;
+            J += ans.score.J;
+            C += ans.score.C;
+        });
+
+        let animalKey = "";
+
+        if (C >= 7 && T >= -3) {
+            animalKey = "CAPYBARA";
+        } else if (E >= 0) {
+            if (T >= 0) {
+                animalKey = J >= 0 ? "WOLF" : "FOX";
+            } else {
+                if (J >= 1) {
+                    animalKey = "GOLDEN";
+                } else {
+                    animalKey = E >= 4 ? "SAMOYED" : "DOLPHIN";
+                }
+            }
+        } else {
+            if (T >= 1) {
+                animalKey = "OWL";
+            } else {
+                if (J >= 1) {
+                    animalKey = "DEER";
+                } else {
+                    animalKey = C <= -3 ? "RABBIT" : "CAT";
+                }
+            }
+        }
+
+        const res = resultsMap[animalKey];
+
+        document.getElementById("quizScreen").style.display = "none";
+        document.getElementById("resultScreen").style.display = "block";
+
+        document.getElementById("resIcon").innerText = res.icon;
+        document.getElementById("resName").innerText = res.name;
+
+        const tagsContainer = document.getElementById("resTags");
+        tagsContainer.innerHTML = "";
+        res.tags.forEach(t => {
+            const span = document.createElement("span");
+            span.className = "tag";
+            span.innerText = `# ${t}`;
+            tagsContainer.appendChild(span);
+        });
+
+        document.getElementById("resDesc").innerText = res.desc;
+        document.getElementById("resSocial").innerText = res.social;
+        document.getElementById("resBestMatch").innerText = res.match;
+        document.getElementById("resTalent").innerText = res.talent;
+
+        currentResultText = `我在「灵魂动物塑性格测试」中测出了【${res.icon} ${res.name}】！关键词：${res.tags.join("、")}。你也来测测你的动物塑吧！`;
+    }
+
+    function copyResult() {
+        navigator.clipboard.writeText(currentResultText).then(() => {
+            alert("测试结果已复制到剪贴板，快去粘贴分享给朋友吧！");
+        }).catch(() => {
+            alert("复制失败，请手动截图分享哦~");
+        });
+    }
+
+    function restartQuiz() {
+        document.getElementById("resultScreen").style.display = "none";
+        document.getElementById("introScreen").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
