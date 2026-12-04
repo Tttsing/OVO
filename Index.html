@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>性格与趣味测试合集</title>
+  <style>
+    :root {
+      --bg: #eef3f7;
+      --card: #f9fbfd;
+      --primary: #6d8fa8;
+      --primary-deep: #52738c;
+      --primary-soft: #e1ebf2;
+      --border: #d4e0e8;
+      --text: #2f3b44;
+      --subtext: #657582;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+      line-height: 1.6;
+    }
+    .container { max-width: 540px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    header h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    header p {
+      font-size: 13px;
+      color: var(--subtext);
+    }
+
+    /* 分类标签栏 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--subtext);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(82, 115, 140, 0.05);
+      transition: all 0.2s ease;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* 测试卡片 */
+    .card {
+      display: block;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 14px rgba(82, 115, 140, 0.07);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--primary);
+    }
+    .card:active {
+      transform: scale(0.985);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-weight: 600;
+    }
+    .time {
+      font-size: 12px;
+      color: var(--subtext);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--subtext);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>性格与趣味测试合集</h1>
+      <p>挑选一个感兴趣的测试开始吧 · 持续收录中</p>
+    </header>
+
+    <!-- 分类按钮 -->
+    <div class="tabs">
+      <button class="tab active" onclick="filterCards('all', this)">全部</button>
+      <button class="tab" onclick="filterCards('personality', this)">人格特质</button>
+      <button class="tab" onclick="filterCards('love', this)">恋爱与关系</button>
+      <button class="tab" onclick="filterCards('fun', this)">趣味脑洞</button>
+    </div>
+
+    <!-- 测试列表（新增测试时复制一个 <a class="card"> 块即可） -->
+    <div id="list">
+      <a class="card" data-cat="fun" href="./xiuxian.html">
+        <div class="card-top">
+          <span class="badge">趣味脑洞</span>
+          <span class="time">修仙向</span>
+        </div>
+        <div class="card-title">修仙体质与命格测试</div>
+        <div class="card-desc">看看你在修真界适合走哪条修炼路线、容易在哪个阶段突破。</div>
+      </a>
+
+      <a class="card" data-cat="personality" href="./soul-animal.html">
+        <div class="card-top">
+          <span class="badge">人格特质</span>
+          <span class="time">灵魂原型</span>
+        </div>
+        <div class="card-title">你的灵魂动物是什么？</div>
+        <div class="card-desc">发掘最贴合你内在性格与日常处世节奏的灵魂动物。</div>
+      </a>
+
+      <a class="card" data-cat="love" href="./attachment.html">
+        <div class="card-top">
+          <span class="badge">恋爱与关系</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <div class="card-title">亲密关系依恋类型测试</div>
+        <div class="card-desc">探索你在亲密关系中更偏向安全型、焦虑型、回避型还是拉扯型。</div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function filterCards(category, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
