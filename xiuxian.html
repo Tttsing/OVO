@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仙途问心 · 测测你在修仙界的本命道途</title>
+    <style>
+        :root {
+            /* 莫兰迪紫色系定制色板 */
+            --bg-color: #211d28;          /* 深雾紫底色 */
+            --bg-gradient-top: #322b3d;   /* 顶部渐变紫 */
+            --card-bg: #2b2535;           /* 卡片灰紫 */
+            --card-elevated: #362f42;     /* 选项及统计框底色 */
+            --card-hover: #423950;        /* 悬停高亮紫 */
+            --accent-primary: #a58faa;    /* 莫兰迪丁香紫（主强调色） */
+            --accent-light: #e2d5e6;      /* 浅香芋紫（标题及高亮文字） */
+            --accent-gold: #d6c3a5;       /* 莫兰迪香槟金（星点与徽章点缀） */
+            --text-main: #f2eef5;         /* 柔白紫主文字 */
+            --text-muted: #b0a6b8;        /* 灰紫次要文字 */
+            --border-color: #4b4159;      /* 雾紫边框 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Serif SC", serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, var(--bg-gradient-top) 0%, var(--bg-color) 75%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border: 1px solid var(--accent-primary);
+            border-radius: 16px;
+            padding: 34px 26px;
+            box-shadow: 0 14px 36px rgba(15, 12, 20, 0.55), inset 0 0 20px rgba(165, 143, 170, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "✦";
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            color: var(--accent-gold);
+            opacity: 0.65;
+        }
+
+        .container::after {
+            content: "✦";
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            color: var(--accent-gold);
+            opacity: 0.65;
+        }
+
+        h1, h2 {
+            color: var(--accent-light);
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #8e7794 0%, #b39cb8 100%);
+            color: #1c1822;
+            font-weight: bold;
+            font-size: 1.05rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(165, 143, 170, 0.35);
+            background: linear-gradient(135deg, #9b83a1 0%, #c1abc6 100%);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-light);
+            margin-top: 12px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(165, 143, 170, 0.15);
+            box-shadow: none;
+        }
+
+        .progress-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--card-elevated);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--card-elevated);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 14px 18px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent-primary);
+            background: var(--card-hover);
+            transform: translateX(4px);
+        }
+
+        .result-badge {
+            text-align: center;
+            margin: 10px 0 20px;
+        }
+
+        .result-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(214, 195, 165, 0.08);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            color: var(--accent-light);
+            text-shadow: 0 0 18px rgba(165, 143, 170, 0.4);
+            letter-spacing: 4px;
+        }
+
+        .result-poem {
+            text-align: center;
+            font-style: italic;
+            color: var(--accent-gold);
+            margin: 16px 0;
+            padding: 12px 16px;
+            background: rgba(165, 143, 170, 0.08);
+            border-left: 2px solid var(--accent-primary);
+            border-right: 2px solid var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        .result-desc {
+            color: var(--text-main);
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: var(--card-elevated);
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-size: 1rem;
+            color: var(--accent-light);
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 欢迎页 -->
+    <div id="start-screen" class="fade-in">
+        <h1>仙途问心</h1>
+        <p class="subtitle">测测你在修仙时代的本命身份</p>
+        <div style="margin: 24px 0; color: var(--text-muted); font-size: 0.95rem; text-align: center;">
+            <p>大道三千，殊途同归。</p>
+            <p>是一剑破万法的绝世剑修，还是隐于林间的青囊药修？</p>
+            <p style="margin-top: 10px; color: var(--accent-gold);">共 16 道问心劫，请凭第一直觉作答。</p>
+        </div>
+        <button class="btn" onclick="startQuiz()">踏入仙途</button>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="quiz-screen" class="hidden">
+        <div class="progress-wrapper">
+            <div class="progress-info">
+                <span id="question-num">第 1 / 16 问</span>
+                <span id="progress-percent">6%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+        <div id="question-container" class="fade-in">
+            <div class="question-text" id="question-text">题目加载中...</div>
+            <div class="options-list" id="options-list"></div>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result-screen" class="hidden fade-in">
+        <div class="result-badge">
+            <div class="result-tag" id="result-tag">灵根已定</div>
+            <div class="result-title" id="result-title">剑修</div>
+        </div>
+        <div class="result-poem" id="result-poem">“一剑光寒十九州”</div>
+        <div class="result-desc" id="result-desc">解析加载中...</div>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">本命灵器 / 伴生物</div>
+                <div class="stat-value" id="result-weapon">-</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">宗门定位</div>
+                <div class="stat-value" id="result-role">-</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">核心优势</div>
+                <div class="stat-value" id="result-strength">-</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">天生宿敌</div>
+                <div class="stat-value" id="result-nemesis">-</div>
+            </div>
+        </div>
+        <button class="btn" onclick="copyResult()">复制仙途命格分享给道友</button>
+        <button class="btn btn-outline" onclick="restartQuiz()">重入轮回（再测一次）</button>
+    </div>
+</div>
+
+<script>
+    // 9大修仙流派数据
+    const roles = {
+        jian: {
+            name: "无上剑修",
+            tag: "攻伐第一 · 宁折不弯",
+            poem: "“平生不修善果，只爱杀人放火。忽地顿开金绳，这里扯断玉锁。”",
+            desc: "你性格纯粹、果决，认定的事情绝不轻易回头。在修仙界，你不屑于繁杂的算计与外物辅助，坚信一力降十会、一剑破万法。你是团队中最锋利的矛，哪怕面对高出一个大境界的强敌，也敢拔剑一战，剑心通明，气势如虹。",
+            weapon: "本命飞剑 · 太阿",
+            role: "宗门首席战力 / 孤高剑客",
+            strength: "极致单体爆发、无视花哨防御",
+            nemesis: "极度怕麻烦，容易被阵修和蛊修放风筝"
+        },
+        ti: {
+            name: "荒古体修",
+            tag: "肉身成圣 · 拳碎虚空",
+            poem: "“任尔万般神通，我自一拳破之！”",
+            desc: "你务实、抗压能力极强，比起虚无缥缈的灵气推演，你更相信自己实打实锤炼出来的力量。你有着惊人的毅力与生命力，是队伍里最令人安心的坚实壁垒。别人打架靠法宝灵符，你打架直接贴脸肉搏，属于越战越勇的狂暴战神。",
+            weapon: "龙象镇狱体（肉身即神兵）",
+            role: "前排重装 / 秘境开荒先锋",
+            strength: "超高防御、免控、近战无敌",
+            nemesis: "极度费钱（吃灵药如喝水），怕法修远程风筝"
+        },
+        fa: {
+            name: "元素法修",
+            tag: "言出法随 · 呼风唤雨",
+            poem: "“手握日月摘星辰，世间无我这般人。”",
+            desc: "你聪明敏锐、喜欢掌控全局，善于观察事物的底层规律。在修仙界，你是天道的宠儿，拥有极高的元素亲和力。你喜欢站在安全距离外，用毁天灭地的五行神雷或天火覆灭敌军。你优雅、冷静，永远在计算最优解。",
+            weapon: "山河社稷图 / 九天雷印",
+            role: "远程炮台 / 宗门核心内门弟子",
+            strength: "超大范围AOE伤害、控场能力极强",
+            nemesis: "身板较脆，一旦被体修或剑修近身极其危险"
+        },
+        dan: {
+            name: "九转丹修",
+            tag: "炉火纯青 · 财倾天下",
+            poem: "“一炉神丹定生死，满天神佛皆低头。”",
+            desc: "你心思细腻、擅长资源整合，懂得经营人脉与价值交换。你深知修仙不仅是打打杀杀，更是人情世故。整个修仙界的大能都欠你人情，因为突破境界的破障丹、保命的九转还魂丹全在你手里。你看似温和，实则执掌着宗门的经济命脉。",
+            weapon: "紫金八卦炉 / 三昧真火",
+            role: "丹鼎阁长老 / 隐形首富",
+            strength: "顶级续航、人脉遍布三界、资源无限",
+            nemesis: "实战单挑能力较弱，容易被魔修绑架去炼丹"
+        },
+        yao: {
+            name: "青囊药修",
+            tag: "百草通灵 · 医毒双绝",
+            poem: "“活死人肉白骨者是我，一味草木封喉者亦是我。”",
+            desc: "你温和内敛却又极具原则，喜欢亲近自然、钻研事物本源的药性与生机。不同于丹修依赖炉火提纯，你专精于培育万年灵植、调配生命灵液，更能以草木生机润物无声地治愈神魂暗伤。世人只敬你妙手仁心，却忘了神农尝百草，你随手撒出一把花粉便能让人神仙难救。",
+            weapon: "神农百草经 · 建木灵藤",
+            role: "百草园之主 / 团队首席神医",
+            strength: "极强群体治疗、免疫百毒、随手控场",
+            nemesis: "极度护短和爱惜花草，谁踩坏你的灵田你就跟谁拼命"
+        },
+        qi: {
+            name: "天工器修",
+            tag: "千机百变 · 火力覆盖",
+            poem: "“修为不够，法宝来凑；一击不行，十炮齐鸣。”",
+            desc: "你脑洞大开、动手能力极强，是个彻头彻尾的“技术宅”与“军火商”。你对传统苦修毫无兴趣，满脑子都是如何把灵石转化为毁灭性的机关与法宝。别人渡劫靠硬扛，你渡劫靠掏出十八套避雷针和自动防御灵甲，用科技与狠活碾压修仙界。",
+            weapon: "万魂幡 / 灵能加特林机关傀儡",
+            role: "神兵阁首席大匠 / 军火之王",
+            strength: "装备碾压、越级挑战如吃饭喝水",
+            nemesis: "严重灵石匮乏症，常年处于破产边缘"
+        },
+        fu: {
+            name: "神霄符修",
+            tag: "落笔惊风雨 · 撒豆成兵",
+            poem: "“朱砂一点鬼神惊，万张灵符炸天庭。”",
+            desc: "你反应极快、思维跳跃，极其擅长随机应变与准备“Plan B”。你讨厌打无准备之仗，出门前储物袋里永远塞满了各种功能的符箓——隐身符、神行符、五雷轰顶符。遇到危险绝不硬拼，先甩出一把爆裂符掩护，再贴上加速符溜之大吉，生存能力拉满。",
+            weapon: "天罡神笔 · 龙血朱砂",
+            role: "全能多面手 / 战术大师",
+            strength: "瞬发技能无前摇、功能极其全面",
+            nemesis: "灵符属于一次性消耗品，打一架心痛好几天"
+        },
+        zhen: {
+            name: "周天阵修",
+            tag: "运筹帷幄 · 困杀天地",
+            poem: "“步步生莲藏杀机，方寸之间定乾坤。”",
+            desc: "你冷静理智、大局观极强，喜欢未雨绸缪、掌控一切变量。你擅长洞察环境与人心，总能在别人毫无察觉时布下天罗地网。不管是护山大阵还是绝杀困阵，只要给你一点时间准备，哪怕是渡劫期老怪踏入你的领地，也得脱层皮。",
+            weapon: "河图洛书 · 诛仙阵盘",
+            role: "宗门军师 / 洞府防御总设计师",
+            strength: "主场无敌、以弱胜强、团队增益拉满",
+            nemesis: "极度讨厌遭遇战，最怕不讲武德直接掀桌子的体修"
+        },
+        gu: {
+            name: "南疆蛊修",
+            tag: "诡秘莫测 · 万虫噬心",
+            poem: "“笑里藏刀鬼神愁，一念花开万虫生。”",
+            desc: "你神秘、独立，不按常理出牌，对世俗的条条框框嗤之以鼻。你拥有极强的洞察力，习惯隐藏在暗处观察猎物。你的手段诡异莫测、防不胜防，看似人畜无害，实则早已在对手身上种下无解之蛊。在修仙界，宁惹阎王，莫惹蛊修。",
+            weapon: "春秋蝉 / 噬心金蚕蛊",
+            role: "隐世奇人 / 暗夜幽灵",
+            strength: "持续折磨、控制人心、防不胜防",
+            nemesis: "名声不太好，容易被名门正派当成魔道中人围剿"
+        }
+    };
+
+    // 16道趣味修仙测试题
+    const questions = [
+        {
+            q: "1. 刚穿越到修仙界，你发现自己正处于一座破败的道观中，面前有四件物品，你第一反应会拿走哪一件？",
+            options: [
+                { text: "一柄锈迹斑斑但隐隐发出剑鸣的铁剑", scores: { jian: 3, ti: 1 } },
+                { text: "一本写满奇异符号与残缺阵图的兽皮古卷", scores: { zhen: 3, fu: 2 } },
+                { text: "一尊青铜小鼎，旁边还放着一株散发清香的灵草", scores: { dan: 3, yao: 3, qi: 1 } },
+                { text: "一只通体漆黑、在玉盒里微微蠕动的奇异甲虫", scores: { gu: 3, fa: 1 } }
+            ]
+        },
+        {
+            q: "2. 宗门大比即将开始，你只有七天时间准备，你会选择如何度过？",
+            options: [
+                { text: "去瀑布下疯狂锤炼体魄，挥拳一万次直到力竭", scores: { ti: 3, jian: 2 } },
+                { text: "闭关通宵画符、改造法器，把全身武装到牙齿", scores: { fu: 3, qi: 3 } },
+                { text: "打探所有对手的情报，在擂台周围提前推演地形", scores: { zhen: 3, gu: 2 } },
+                { text: "打坐感悟天地灵气，顺便调配几瓶回灵药液与丹药", scores: { fa: 3, dan: 2, yao: 3 } }
+            ]
+        },
+        {
+            q: "3. 秘境探险时，你和队友被一头高出你们两个境界的妖兽堵在洞穴里，你会怎么破局？",
+            options: [
+                { text: "“你们退后！”直接提剑冲上去，不拼一把怎么知道赢不了", scores: { jian: 3, ti: 2 } },
+                { text: "甩出一大把烟雾符和爆裂符制造混乱，趁机带队友溜走", scores: { fu: 3, qi: 1 } },
+                { text: "观察洞穴岩石结构，迅速布下简易困阵，引妖兽入局", scores: { zhen: 3, fa: 2 } },
+                { text: "催动毒藤迷香或释放奇蛊，让妖兽在不知不觉中陷入昏睡", scores: { gu: 3, yao: 3, dan: 1 } }
+            ]
+        },
+        {
+            q: "4. 你意外获得了一笔巨额灵石（相当于普通弟子十年的月俸），你会怎么花？",
+            options: [
+                { text: "全部买成稀有矿石、天外陨铁和精密机关图纸", scores: { qi: 3, jian: 1 } },
+                { text: "购置万年灵芝、灵泉水土，扩建自己的专属灵药园", scores: { yao: 3, dan: 2, ti: 1 } },
+                { text: "买下高阶法术玉简和极品朱砂灵纸，扩充技能库", scores: { fa: 3, fu: 2 } },
+                { text: "留一半备用，另一半拿去黑市收集罕见的毒草异虫", scores: { gu: 3, zhen: 1 } }
+            ]
+        },
+        {
+            q: "5. 面对一个曾经羞辱过你、如今落魄的同门师兄，你的态度是？",
+            options: [
+                { text: "当面下战书，在演武场上堂堂正正击败他，了结因果", scores: { jian: 3, ti: 2 } },
+                { text: "懒得理会，蝼蚁而已，早晚在不知不觉中让他付出代价", scores: { gu: 3, zhen: 2 } },
+                { text: "高价卖给他一颗“略微有点副作用”的丹药或药剂", scores: { dan: 3, yao: 2, qi: 2 } },
+                { text: "修仙界弱肉强食，只要他不挡我的路，随他去吧", scores: { fa: 3, fu: 2 } }
+            ]
+        },
+        {
+            q: "6. 如果让你选择一处洞府作为永久居所，你最中意哪里？",
+            options: [
+                { text: "终年积雪、罡风凛冽的万丈孤峰之巅", scores: { jian: 3, fa: 2 } },
+                { text: "灵泉叮咚、四季如春且长满珍稀花草的幽静山谷", scores: { yao: 3, dan: 2 } },
+                { text: "地火充沛、岩浆翻涌的火山腹地", scores: { qi: 3, dan: 2 } },
+                { text: "终年弥漫着迷雾、毒瘴丛生的十万大山深处", scores: { gu: 3, zhen: 2, ti: 1 } }
+            ]
+        },
+        {
+            q: "7. 在修仙界，你最讨厌哪种类型的对手？",
+            options: [
+                { text: "躲在龟壳大阵里死活不出来，打半天连衣角都碰不到的", scores: { jian: 3, ti: 3 } },
+                { text: "不讲规矩、一上来就乱踩灵草破坏环境的狂暴莽夫", scores: { fa: 2, zhen: 2, yao: 3 } },
+                { text: "阴险狡诈、喜欢在背后下黑手放冷箭的", scores: { dan: 2, qi: 2 } },
+                { text: "满口仁义道德、动不动就喊着要“替天行道”的正道伪君子", scores: { gu: 3, fu: 2 } }
+            ]
+        },
+        {
+            q: "8. 你的本命法宝不幸在战斗中受损出现裂痕，你的第一反应是？",
+            options: [
+                { text: "心痛不已，立刻闭关亲自搜集材料重铸升级", scores: { qi: 3, jian: 2 } },
+                { text: "无所谓，旧的不去新的不来，我有几百张备用灵符呢", scores: { fu: 3, dan: 1 } },
+                { text: "法宝只是外物，自身肉体和神通强大才是真的强", scores: { ti: 3, fa: 2 } },
+                { text: "用万年灵液温养修复，或者融入阵法/喂给本命蛊虫", scores: { yao: 3, zhen: 2, gu: 2 } }
+            ]
+        },
+        {
+            q: "9. 宗门派你去凡人城镇执行秘密任务，你通常会采用什么伪装身份？",
+            options: [
+                { text: "悬壶济世的游方郎中，采药治病顺便卖点强身药丸", scores: { yao: 3, dan: 3 } },
+                { text: "走街串巷的算命先生，摆个小摊测字看风水", scores: { zhen: 3, fu: 3 } },
+                { text: "铁匠铺里的打铁匠，或者摆弄木偶戏的艺人", scores: { qi: 3, ti: 2 } },
+                { text: "冷酷寡言的江湖游侠，或者书院里的教书先生", scores: { jian: 2, fa: 3, gu: 1 } }
+            ]
+        },
+        {
+            q: "10. 遇到一个卡了你整整半年的修炼瓶颈，你会怎么突破？",
+            options: [
+                { text: "下山历练，去生死边缘搏杀，在绝境中强行破境", scores: { jian: 3, ti: 3 } },
+                { text: "疯狂查阅典籍、推导公式，找出灵力运转的逻辑漏洞", scores: { fa: 3, zhen: 3 } },
+                { text: "寻找上古灵植配方，熬制洗髓灵液或炼制破障神丹", scores: { yao: 3, dan: 3, qi: 1 } },
+                { text: "换个思路，既然正面过不去，就走偏门奇道绕过去", scores: { gu: 3, fu: 2 } }
+            ]
+        },
+        {
+            q: "11. 团队下副本（探索上古遗迹）时，你最习惯扮演什么角色？",
+            options: [
+                { text: "冲在最前面的开路先锋，有危险我先扛", scores: { ti: 3, jian: 2 } },
+                { text: "掌控全局的指挥官，负责破解机关与规划路线", scores: { zhen: 3, fa: 2 } },
+                { text: "核心奶妈与后勤保障，负责解毒疗伤与提供补给", scores: { yao: 3, dan: 3, fu: 1 } },
+                { text: "游离在队伍边缘的自由人，负责解决暗处的隐患", scores: { gu: 3, qi: 2 } }
+            ]
+        },
+        {
+            q: "12. 假如你捡到了一只奄奄一息的上古异兽幼崽，你会？",
+            options: [
+                { text: "精心调配灵草药浴为它疗伤，把它当成亲伙伴养大", scores: { yao: 3, dan: 2, ti: 1 } },
+                { text: "研究它的血脉天赋，看看能不能提取出新的法术或阵纹", scores: { fa: 2, zhen: 2, qi: 2 } },
+                { text: "与它签订灵魂契约，培养成最默契的战斗伙伴", scores: { gu: 3, jian: 2 } },
+                { text: "给它贴满保命符箓，教它如何保命和帮我捡宝贝", scores: { fu: 3, qi: 1 } }
+            ]
+        },
+        {
+            q: "13. 渡劫期大能突然降临你的小宗门收徒，你觉得自己最能吸引他的特质是？",
+            options: [
+                { text: "宁折不弯的傲骨与极致纯粹的杀伐果断", scores: { jian: 3, ti: 2 } },
+                { text: "超乎常人的悟性与对天地规则的敏锐洞察", scores: { fa: 3, zhen: 2 } },
+                { text: "通晓万物生机、能令枯木逢春的极高木灵根亲和力", scores: { yao: 3, dan: 2 } },
+                { text: "层出不穷的奇思妙想与不按常理出牌的应变力", scores: { qi: 3, fu: 2, gu: 2 } }
+            ]
+        },
+        {
+            q: "14. 心魔劫降临时，幻境中出现了你最渴望的画面，那会是什么？",
+            options: [
+                { text: "手持无上神兵，站在世界之巅，天下英雄尽俯首", scores: { jian: 3, ti: 2 } },
+                { text: "洞悉宇宙终极真理，一念之间万法生灭", scores: { fa: 3, zhen: 3 } },
+                { text: "拥有一座取之不尽的仙草神药园，三界大能排队求医求丹", scores: { yao: 3, dan: 3, qi: 2 } },
+                { text: "彻底摆脱所有规则束缚，逍遥自在，无人敢惹", scores: { gu: 3, fu: 2 } }
+            ]
+        },
+        {
+            q: "15. 好友在修仙界被人重伤，对方背靠一个庞大世家，你会如何帮他出气？",
+            options: [
+                { text: "一人一剑杀上对方山门，打到他们低头认错为止", scores: { jian: 3, ti: 3 } },
+                { text: "先用秘法保住好友性命，再断掉那个世家的丹药灵草供应", scores: { yao: 3, dan: 3, qi: 1 } },
+                { text: "潜伏暗处，在对方家族灵脉上动点手脚，让他们鸡犬不宁", scores: { zhen: 3, gu: 3 } },
+                { text: "联络各路好友，准备好充足的灵符和法术卷轴，来一场立体打击", scores: { fu: 3, fa: 2 } }
+            ]
+        },
+        {
+            q: "16. 历尽千辛万苦，你终于飞升仙界。回头望向凡尘，你最想留下一句什么传说？",
+            options: [
+                { text: "“天不生我，剑道/武道万古如长夜。”", scores: { jian: 3, ti: 3 } },
+                { text: "“天地为棋盘，众生为棋子，我曾执子定乾坤。”", scores: { zhen: 3, fa: 3 } },
+                { text: "“留下的神草灵丹与法宝，够后世再兴盛十万年。”", scores: { yao: 3, dan: 3, qi: 2 } },
+                { text: "“世间已无我的踪迹，但处处皆有我的传说。”", scores: { gu: 3, fu: 3 } }
+            ]
+        }
+    ];
+
+    let currentQuestion = 0;
+    let userScores = {
+        jian: 0, ti: 0, fa: 0, dan: 0, yao: 0, qi: 0, fu: 0, zhen: 0, gu: 0
+    };
+    let finalResultKey = "";
+
+    function startQuiz() {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        currentQuestion = 0;
+        resetScores();
+        renderQuestion();
+    }
+
+    function resetScores() {
+        for (let key in userScores) {
+            userScores[key] = 0;
+        }
+    }
+
+    function renderQuestion() {
+        const qData = questions[currentQuestion];
+        const qContainer = document.getElementById("question-container");
+        
+        qContainer.classList.remove("fade-in");
+        void qContainer.offsetWidth; 
+        qContainer.classList.add("fade-in");
+
+        document.getElementById("question-num").innerText = `第 ${currentQuestion + 1} / ${questions.length} 问`;
+        const percent = Math.round(((currentQuestion + 1) / questions.length) * 100);
+        document.getElementById("progress-percent").innerText = `${percent}%`;
+        document.getElementById("progress-fill").style.width = `${percent}%`;
+
+        document.getElementById("question-text").innerText = qData.q;
+        
+        const optionsList = document.getElementById("options-list");
+        optionsList.innerHTML = "";
+
+        qData.options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = opt.text;
+            btn.onclick = () => handleAnswer(opt.scores);
+            optionsList.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(scores) {
+        for (let role in scores) {
+            userScores[role] += scores[role];
+        }
+
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+
+        let maxScore = -1;
+        let topRoles = [];
+        for (let role in userScores) {
+            if (userScores[role] > maxScore) {
+                maxScore = userScores[role];
+                topRoles = [role];
+            } else if (userScores[role] === maxScore) {
+                topRoles.push(role);
+            }
+        }
+
+        finalResultKey = topRoles[Math.floor(Math.random() * topRoles.length)];
+        const resultData = roles[finalResultKey];
+
+        document.getElementById("result-tag").innerText = resultData.tag;
+        document.getElementById("result-title").innerText = resultData.name;
+        document.getElementById("result-poem").innerText = resultData.poem;
+        document.getElementById("result-desc").innerText = resultData.desc;
+        document.getElementById("result-weapon").innerText = resultData.weapon;
+        document.getElementById("result-role").innerText = resultData.role;
+        document.getElementById("result-strength").innerText = resultData.strength;
+        document.getElementById("result-nemesis").innerText = resultData.nemesis;
+    }
+
+    function copyResult() {
+        const res = roles[finalResultKey];
+        const shareText = `【仙途问心测试】我在修仙时代的本命身份竟然是【${res.name}】！\n判词：${res.poem}\n本命灵器：${res.weapon}\n宗门定位：${res.role}\n快来测测你的修仙命格吧！`;
+        
+        navigator.clipboard.writeText(shareText).then(() => {
+            alert("仙途命格已复制到剪贴板，快去发给道友吧！");
+        }).catch(() => {
+            alert("复制失败，请手动截图分享给道友~");
+        });
+    }
+
+    function restartQuiz() {
+        document.getElementById("result-screen").classList.add("hidden");
+        startQuiz();
+    }
+</script>
+
+</body>
+</html>
