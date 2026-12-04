@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九霄测灵台 · 仙途灵根鉴真</title>
+  <style>
+    :root {
+      --bg-deep: #0b0614;
+      --bg-mid: #170d2b;
+      --card-bg: rgba(26, 15, 46, 0.82);
+      --gold-light: #f9e29c;
+      --gold-main: #d4af37;
+      --gold-dark: #99731b;
+      --purple-glow: rgba(157, 78, 221, 0.35);
+      --text-main: #f3ecff;
+      --text-muted: #b5a6cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #28154a 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "STKaiti", serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 背景星尘微粒装饰 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(1px 1px at 15% 25%, rgba(249, 226, 156, 0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 18%, rgba(212, 175, 55, 0.5) 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 70%, rgba(199, 125, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 65%, rgba(249, 226, 156, 0.4) 50%, transparent 100%),
+        radial-gradient(1px 1px at 25% 88%, rgba(212, 175, 55, 0.5) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 鎏金边框主卡片 */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.65),
+        0 0 28px var(--purple-glow),
+        inset 0 0 18px rgba(212, 175, 55, 0.08);
+      position: relative;
+    }
+
+    /* 四角鎏金装饰线 */
+    .card::before, .card::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold-main);
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    .card::before { top: 10px; left: 12px; }
+    .card::after { bottom: 10px; right: 12px; }
+
+    /* 鎏金渐变文字 */
+    .gold-text {
+      background: linear-gradient(135deg, #fff3c4 0%, var(--gold-light) 35%, var(--gold-main) 70%, #b5851d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header .sub-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* 按钮样式 */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e6c35c 0%, var(--gold-main) 50%, #a67c1e 100%);
+      color: #160b28;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 2px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 26px rgba(249, 226, 156, 0.6);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-light);
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* 首页罗盘阵法图腾 */
+    .bagua-ring {
+      width: 120px;
+      height: 120px;
+      margin: 24px auto 28px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.25), inset 0 0 20px rgba(157, 78, 221, 0.4);
+      animation: spinSlow 24s linear infinite;
+    }
+    .bagua-ring::after {
+      content: "道法自然";
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      animation: spinReverse 24s linear infinite;
+    }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+    @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+
+    /* 答题区 */
+    .progress-wrap {
+      margin-bottom: 22px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 4%;
+      background: linear-gradient(90deg, #9d4edd, var(--gold-main), var(--gold-light));
+      transition: width 0.35s ease;
+    }
+
+    .q-title {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #fff;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-item {
+      background: rgba(38, 22, 68, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-item:hover {
+      background: rgba(74, 42, 128, 0.6);
+      border-color: var(--gold-main);
+      transform: translateX(4px);
+    }
+
+    .option-item.selected {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.25), rgba(114, 58, 179, 0.45));
+      border-color: var(--gold-light);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+
+    .opt-prefix {
+      color: var(--gold-main);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 结果页样式 */
+    .result-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.25), rgba(157, 78, 221, 0.35));
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .result-name {
+      font-size: 32px;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .result-sub {
+      color: var(--gold-light);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .result-desc-box {
+      background: rgba(15, 8, 28, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: left;
+      line-height: 1.8;
+      font-size: 15px;
+      color: #eae0ff;
+      margin-bottom: 24px;
+    }
+
+    /* 五行能量条 */
+    .bars-box {
+      margin-bottom: 26px;
+      text-align: left;
+    }
+    .bars-box h3 {
+      font-size: 15px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .bar-label {
+      width: 68px;
+      color: var(--text-muted);
+    }
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-val {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+    .bar-num {
+      width: 36px;
+      text-align: right;
+      color: var(--gold-light);
+    }
+
+    /* 灵根图鉴知识库 */
+    .encyclopedia {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.35);
+      text-align: left;
+    }
+    .encyclopedia h2 {
+      font-size: 19px;
+      text-align: center;
+      margin-bottom: 18px;
+      letter-spacing: 2px;
+    }
+    .kb-section {
+      background: rgba(19, 10, 36, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .kb-section h4 {
+      color: var(--gold-light);
+      font-size: 15px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--gold-main);
+      padding-left: 8px;
+    }
+    .kb-list {
+      list-style: none;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #d6c8eb;
+    }
+    .kb-list li {
+      margin-bottom: 4px;
+    }
+    .kb-list strong {
+      color: var(--gold-light);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px; }
+      .header h1 { font-size: 23px; }
+      .q-title { font-size: 16px; }
+      .result-name { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 欢迎页 -->
+    <div id="intro-screen" class="card" style="text-align: center;">
+      <div class="header">
+        <div class="sub-tag">紫微垣 · 测灵大阵</div>
+        <h1 class="gold-text">九霄仙途灵根鉴真</h1>
+        <p>凡人欲踏仙途，必先感天地灵气。<br>静心凝神，凭本心直觉回答二十五道道心之问，测算你的本命灵根与品阶。</p>
+      </div>
+      <div class="bagua-ring"></div>
+      <button class="btn-gold" onclick="startQuiz()">按手测灵石 · 开启测试</button>
+    </div>
+
+    <!-- 2. 答题页 -->
+    <div id="quiz-screen" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="q-counter">第 1 / 25 问</span>
+          <span id="q-percent">4%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="q-title" class="q-title"></div>
+      <div id="options-list" class="options-list"></div>
+
+      <div class="nav-footer">
+        <button id="prev-btn" class="btn-outline" onclick="prevQuestion()">← 返回上一题</button>
+        <span style="font-size: 12px; color: var(--text-muted);">随心而选，莫要强求</span>
+      </div>
+    </div>
+
+    <!-- 3. 结果页 -->
+    <div id="result-screen" class="card hidden" style="text-align: center;">
+      <div id="res-quality" class="result-badge">品质鉴定中</div>
+      <h1 id="res-title" class="result-name gold-text"></h1>
+      <div id="res-tagline" class="result-sub"></div>
+
+      <div id="res-desc" class="result-desc-box"></div>
+
+      <div class="bars-box">
+        <h3>✦ 测灵石五行灵力显化度</h3>
+        <div id="bars-container"></div>
+      </div>
+
+      <button class="btn-gold" onclick="restartQuiz()">重入轮回 · 再测一次</button>
+
+      <!-- 灵根知识图鉴 -->
+      <div class="encyclopedia">
+        <h2 class="gold-text">❖ 修真界灵根与品质图鉴 ❖</h2>
+
+        <div class="kb-section">
+          <h4>一、灵根品质分级（由低至高）</h4>
+          <ul class="kb-list">
+            <li><strong>1. 杂灵根：</strong>五行属性全占且彼此混杂不兼容，灵气驳杂，吸纳极慢。</li>
+            <li><strong>2. 伪灵根：</strong>四系属性混杂，虽少一系但依旧驳杂，筑基艰难。</li>
+            <li><strong>3. 真灵根：</strong>三系属性共存，灵气较为顺畅，乃宗门中坚弟子常见资质。</li>
+            <li><strong>4. 地灵根：</strong>双系属性相辅，修炼速度远超常人，结丹有望。</li>
+            <li><strong>5. 天灵根：</strong>单一纯净属性或稀有变异灵根，受天地宠爱，几乎无瓶颈直达元婴。</li>
+            <li><strong>6. 特殊灵根：</strong>单一属性极致异化、执掌时空法则，或五行全兼容的传说体质，万古难遇。</li>
+          </ul>
+        </div>
+
+        <div class="kb-section">
+          <h4>二、五行基础灵根</h4>
+          <ul class="kb-list">
+            <li><strong>金灵根：</strong>锐利肃杀，无坚不摧，主攻伐与破阵。</li>
+            <li><strong>木灵根：</strong>生机勃勃，绵延不绝，主疗愈、丹道与长生。</li>
+            <li><strong>水灵根：</strong>绵长灵动，上善若水，主变化、身法与神识推演。</li>
+            <li><strong>火灵根：</strong>暴烈炽热，焚尽八荒，主爆发破坏与炼器。</li>
+            <li><strong>土灵根：</strong>厚重稳固，承载万物，主防御、阵法与体魄。</li>
+          </ul>
+        </div>
+
+        <div class="kb-section">
+          <h4>三、稀有变异灵根</h4>
+          <ul class="kb-list">
+            <li><strong>风灵根（木火变异）：</strong>疾行无影，逍遥自在，攻速与身法冠绝同阶。</li>
+            <li><strong>雷灵根（金水变异）：</strong>执掌天罚，至刚至猛，专克邪祟与护体罡气。</li>
+            <li><strong>冰灵根（水土变异）：</strong>极致凝滞，冰封千里，兼具极强控制与防御。</li>
+            <li><strong>光灵根（五行调和）：</strong>纯净无瑕，万法不侵，心境通明且具净化之力。</li>
+            <li><strong>暗灵根（五行逆反）：</strong>幽邃莫测，吞噬灵机，诡谲隐匿，逆天而行。</li>
+          </ul>
+        </div>
+
+        <div class="kb-section">
+          <h4>四、传说特殊灵根</h4>
+          <ul class="kb-list">
+            <li><strong>剑灵根（单一金属性极致变异）：</strong>天生剑心，一剑破万法，杀伐果断。</li>
+            <li><strong>药灵根（单一木属性极致变异）：</strong>百草亲和，通晓灵植生机，丹道无双。</li>
+            <li><strong>玄阴 / 玄阳灵根（单一水/火极致变异）：</strong>至阴寒髓或至阳真火，功法威力倍增。</li>
+            <li><strong>空灵根（空间属性）：</strong>咫尺天涯，执掌虚空挪移与乾坤秘境。</li>
+            <li><strong>时灵根（时间属性）：</strong>窥探光阴长河，刹那永恒，因果难沾。</li>
+            <li><strong>先天道体（五行属性全兼容）：</strong>五行相生循环不息，万法皆通，天道化身。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 25道隐晦心理与情境题：w={金,木,水,火,土}, s={剑,药,玄阴,玄阳,空,时,道体}
+    const questions = [
+      {
+        q: "1. 深夜独坐古亭，远山传来一阵若有若无的声响，你最先联想到什么？",
+        opts: [
+          { t: "寒夜里兵器归鞘的清脆回音", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "春雨渗入泥土、草木抽芽的窸窣", w: { mu: 3 }, s: { yao: 2 } },
+          { t: "深潭暗流涌动、水波轻拍石壁", w: { shui: 3 }, s: { xuanyin: 1 } },
+          { t: "地底岩浆翻涌、火星迸裂的闷响", w: { huo: 3 }, s: { xuanyang: 1 } },
+          { t: "千年古刹钟声余韵在山谷间回荡", w: { tu: 3 }, s: { dao: 1 } }
+        ]
+      },
+      {
+        q: "2. 面对一盘早已陷入死局的残棋，你的第一反应是？",
+        opts: [
+          { t: "弃子争先，以最凌厉的一步强行破局", w: { jin: 3 }, s: { jian: 1 } },
+          { t: "不急于胜负，在边角默默做活一片生机", w: { mu: 3 } },
+          { t: "顺着对手的攻势游走周旋，寻觅其破绽", w: { shui: 3 } },
+          { t: "直接掀翻棋盘或以全盘对攻玉石俱焚", w: { huo: 3 } },
+          { t: "稳守中腹大本营，静待对手自己出错", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "3. 若你能拥有一件贴身随行之物，你更偏爱哪一种？",
+        opts: [
+          { t: "一枚没有文字、却能映照万千方位的无相镜", w: { shui: 1, jin: 1 }, s: { kong: 3 } },
+          { t: "一尊随四季流转而自行变更刻度的古铜漏刻", w: { mu: 1, tu: 1 }, s: { shi: 3 } },
+          { t: "一块温润无华、触手却觉万物皆可相融的玉佩", w: { jin: 1, mu: 1, shui: 1, huo: 1, tu: 1 }, s: { dao: 3 } },
+          { t: "一柄看似朴拙却隐隐透出寒芒的断刃", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "一只历经百年药香浸润的紫檀木匣", w: { mu: 3 }, s: { yao: 2 } }
+        ]
+      },
+      {
+        q: "4. 团队之中突然爆发激烈争执，众人各执一词，你通常会如何自处？",
+        opts: [
+          { t: "一针见血指出核心利弊，定下最有效率的规矩", w: { jin: 3 } },
+          { t: "安抚情绪最激动的人，尽量弥合大家的裂痕", w: { mu: 3 } },
+          { t: "退居幕后冷静观察，暗中协调各方利益", w: { shui: 3 } },
+          { t: "直接拍案而起，用气势压住全场并推动执行", w: { huo: 3 } },
+          { t: "默默扛下最难推进的那部分担子，稳定大局", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "5. 置身于一片从未踏足过的迷雾森林，你会凭什么辨别方向？",
+        opts: [
+          { t: "观察树皮苔藓的朝向与草木生长的脉络", w: { mu: 3 }, s: { yao: 1 } },
+          { t: "倾听风声穿过林隙的细微流速变化", w: { shui: 2, mu: 1 }, s: { kong: 1 } },
+          { t: "在树干刻下记号，步步为营绝不盲目冒进", w: { tu: 3 } },
+          { t: "直接朝林木最稀疏、阳光最炽烈的方向突围", w: { huo: 3 } },
+          { t: "全凭直觉选定一条路，遇障则斩、逢水搭桥", w: { jin: 3 } }
+        ]
+      },
+      {
+        q: "6. 你认为世间最令人敬畏的力量是哪一种？",
+        opts: [
+          { t: "瞬间摧毁一切虚妄的绝对爆发力", w: { huo: 3 }, s: { xuanyang: 1 } },
+          { t: "润物无声却能贯穿千年的持久生命力", w: { mu: 3 } },
+          { t: "无形无相、却能包裹并同化万物的包容力", w: { shui: 3 }, s: { xuanyin: 1 } },
+          { t: "纵使山崩海啸亦巍然不动的定力", w: { tu: 3 } },
+          { t: "不受此方天地束缚、超然物外的自由", w: { jin: 1, shui: 1 }, s: { kong: 2, shi: 2 } }
+        ]
+      },
+      {
+        q: "7. 梦境之中，你最常出现以下哪种意象？",
+        opts: [
+          { t: "站在无边无际的星海边缘，脚下没有实感", w: { shui: 1 }, s: { kong: 3 } },
+          { t: "看着同一朵花在眨眼间盛开、凋零又重生", w: { mu: 1 }, s: { shi: 3 } },
+          { t: "置身于烈焰与寒冰交织的奇异荒原", w: { huo: 2, shui: 2 }, s: { xuanyin: 1, xuanyang: 1 } },
+          { t: "独行于白茫茫的雪原或孤峰之巅", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "置身繁华喧闹的古街，却能听清每个人的心声", w: { jin: 1, mu: 1, shui: 1, huo: 1, tu: 1 }, s: { dao: 2 } }
+        ]
+      },
+      {
+        q: "8. 若有人背叛了你曾经的信任，你内心的真实底色更接近？",
+        opts: [
+          { t: "当断则断，从此一刀两断，绝不拖泥带水", w: { jin: 3 }, s: { jian: 1 } },
+          { t: "虽觉遗憾，但时间久了便像伤口愈合般淡忘", w: { mu: 3 } },
+          { t: "表面波澜不惊，暗地里已将对方彻底看透并远离", w: { shui: 3 }, s: { xuanyin: 1 } },
+          { t: "怒火难遏，定要当面讨个说法才肯罢休", w: { huo: 3 }, s: { xuanyang: 1 } },
+          { t: "反思自己识人不明，从此更加谨慎守心", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "9. 闲暇时独处，哪种环境最能让你迅速恢复精力？",
+        opts: [
+          { t: "窗外雨声淅沥、光线微暗的静谧房间", w: { shui: 3 }, s: { xuanyin: 2 } },
+          { t: "阳光毫无遮拦洒满地面的开阔露台", w: { huo: 3 }, s: { xuanyang: 2 } },
+          { t: "绿植环绕、能闻到泥土与草叶清香的庭院", w: { mu: 3 }, s: { yao: 2 } },
+          { t: "整洁利落、没有任何多余杂物的极简空间", w: { jin: 3 } },
+          { t: "厚重木质家具、充满烟火气与安全感的老宅", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "10. 面对一项从未接触过的高难度任务，你的习惯路径是？",
+        opts: [
+          { t: "先拆解出最核心的难点，集中火力各个击破", w: { jin: 3 } },
+          { t: "广泛涉猎各类资料，把不同领域的思路融会贯通", w: { jin: 1, mu: 1, shui: 1, huo: 1, tu: 1 }, s: { dao: 2 } },
+          { t: "边做边调整，根据反馈灵活切换策略", w: { shui: 3 } },
+          { t: "先搭好稳固的基础框架，再一步步填充细节", w: { tu: 3 } },
+          { t: "趁着热情最高涨时一鼓作气冲完大半进度", w: { huo: 3 } }
+        ]
+      },
+      {
+        q: "11. 假如你是一位古画修复师，面对一幅残缺的传世名画，你会？",
+        opts: [
+          { t: "遍寻古方调配最契合原画年代的矿物与植物颜料", w: { mu: 3 }, s: { yao: 2 } },
+          { t: "依据画作气韵留白，让残缺本身成为意境的一部分", w: { shui: 2 }, s: { kong: 2 } },
+          { t: "考据历史脉络，还原画师落笔那一瞬的心境", w: { tu: 1 }, s: { shi: 2 } },
+          { t: "去繁就简，以最精准的笔触补全画作风骨", w: { jin: 3 } },
+          { t: "全神贯注投入数月，不达完美绝不收手", w: { huo: 2, tu: 1 } }
+        ]
+      },
+      {
+        q: "12. 下列四种自然奇景，哪一种最能瞬间击中你的灵魂？",
+        opts: [
+          { t: "漆黑夜幕中骤然撕裂天际的紫电惊雷", w: { jin: 2, shui: 2 } },
+          { t: "极寒冰原上万年不化的晶莹冰川", w: { shui: 2, tu: 2 } },
+          { t: "荒漠尽头卷起漫天黄沙的狂风", w: { mu: 2, huo: 2 } },
+          { t: "破晓时分第一缕穿透云层的万丈金光", w: { jin: 1, mu: 1, shui: 1, huo: 1, tu: 1 } },
+          { t: "吞噬一切星光的深邃黑洞与无垠夜空", w: { shui: 2, jin: 1 }, s: { kong: 2 } }
+        ]
+      },
+      {
+        q: "13. 在人际交往中，朋友对你的评价最接近哪一句？",
+        opts: [
+          { t: "“平时很温和，但原则问题上比谁都硬气。”", w: { jin: 2, tu: 1 } },
+          { t: "“和你待在一起很舒服，总觉得很安心、被治愈。”", w: { mu: 3 } },
+          { t: "“心思通透，好像什么事都瞒不过你的眼睛。”", w: { shui: 3 } },
+          { t: "“行动力极强，认准的事十头牛都拉不回来。”", w: { huo: 3 } },
+          { t: "“极其靠谱，答应别人的事哪怕再难也会托底。”", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "14. 当你感到极度焦虑或迷茫时，你通常会如何排解？",
+        opts: [
+          { t: "整理房间、断舍离，把不需要的东西全部清理掉", w: { jin: 3 } },
+          { t: "去户外散步、晒太阳，或者大汗淋漓地运动一场", w: { huo: 3 } },
+          { t: "泡个热水澡或听雨声白噪音，让自己彻底放空", w: { shui: 3 } },
+          { t: "找信任的人倾诉，或者做一顿丰盛的食物犒劳自己", w: { tu: 2, mu: 1 } },
+          { t: "静坐冥想，把思绪抽离出来像旁观者一样审视自己", w: { shui: 1 }, s: { kong: 2, shi: 1 } }
+        ]
+      },
+      {
+        q: "15. 若有一扇门能通往未知的时空，门上刻着四句箴言，你会推开哪一扇？",
+        opts: [
+          { t: "“宁折不弯，一往无前。”", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "“生生不息，枯木逢春。”", w: { mu: 3 }, s: { yao: 1 } },
+          { t: "“上善若水，无形无界。”", w: { shui: 3 }, s: { kong: 1 } },
+          { t: "“星火燎原，焚尽陈规。”", w: { huo: 3 }, s: { xuanyang: 1 } },
+          { t: "“厚德载物，万法归宗。”", w: { tu: 3 }, s: { dao: 2 } }
+        ]
+      },
+      {
+        q: "16. 面对规则与秩序，你内心深处的真实态度是？",
+        opts: [
+          { t: "规则是用来保护秩序的基石，应当尊重并维护", w: { tu: 3 } },
+          { t: "规则只是工具，若阻碍了大义，不妨破而后立", w: { huo: 2, jin: 1 } },
+          { t: "理解规则的底层逻辑，并在边界内游刃有余地腾挪", w: { shui: 3 } },
+          { t: "只遵从自己内心的准则，世俗规矩于我如浮云", w: { jin: 2 }, s: { jian: 2, kong: 1 } },
+          { t: "世间万物各有其运行节律，顺应自然便是最好", w: { mu: 2 }, s: { shi: 2, dao: 1 } }
+        ]
+      },
+      {
+        q: "17. 假如你在古籍残卷中习得一门秘术，你希望它的效果是？",
+        opts: [
+          { t: "一眼看穿事物未来三息之内的变化轨迹", w: { shui: 1 }, s: { shi: 3 } },
+          { t: "念动之间便能跨越千山万水，无视任何阻隔", w: { shui: 1 }, s: { kong: 3 } },
+          { t: "指尖生春，哪怕濒死之物亦能重焕生机", w: { mu: 3 }, s: { yao: 2 } },
+          { t: "心念所至，无形锋芒可斩断一切有形与无形之物", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "身外化出绝对领域，任凭狂风暴雨亦难伤分毫", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "18. 你对“孤独”二字的感受更偏向于？",
+        opts: [
+          { t: "清醒者的常态，独行反而能保持纯粹与锋芒", w: { jin: 3 }, s: { jian: 1 } },
+          { t: "像深夜里的月光，清冷却能照见最真实的自己", w: { shui: 3 }, s: { xuanyin: 2 } },
+          { t: "一种短暂的蓄力，终究还是喜欢热闹与温暖的人间", w: { huo: 2, mu: 1 } },
+          { t: "犹如大地承载万物，虽沉默却并不觉得孤单", w: { tu: 3 } },
+          { t: "置身时间长河之中，看尽来往过客的淡然", w: { mu: 1 }, s: { shi: 2 } }
+        ]
+      },
+      {
+        q: "19. 选购一件日用品时，最打动你的决定性因素往往是？",
+        opts: [
+          { t: "材质极其考究、经久耐用，用十年也不会坏", w: { tu: 3 } },
+          { t: "设计锋利极简、功能纯粹，没有任何冗余", w: { jin: 3 } },
+          { t: "天然环保材质，手感温润舒适", w: { mu: 3 } },
+          { t: "造型独特亮眼，第一眼就让人心生欢喜", w: { huo: 3 } },
+          { t: "一物多用、设计巧妙，能适应各种场景", w: { shui: 3 }, s: { dao: 1 } }
+        ]
+      },
+      {
+        q: "20. 如果必须放弃五感中的一种来换取超凡的洞察力，你最不愿放弃的是？",
+        opts: [
+          { t: "视觉——亲眼见证世间万象的色彩与光明", w: { huo: 3 } },
+          { t: "听觉——捕捉风吹草动与人心的细微弦音", w: { shui: 3 } },
+          { t: "嗅觉——分辨草木泥土与岁月沉淀的气息", w: { mu: 3 }, s: { yao: 1 } },
+          { t: "触觉——真切感知大地的温度与真实的质感", w: { tu: 3 } },
+          { t: "只要心念通达，即便五感尽失亦能神游太虚", w: { jin: 2 }, s: { kong: 2, dao: 1 } }
+        ]
+      },
+      {
+        q: "21. 面对一个极具诱惑力但风险未知的机遇，你会？",
+        opts: [
+          { t: "富贵险中求，果断下注抢占先机", w: { huo: 3 } },
+          { t: "先派探路石试探深浅，确认退路后再入局", w: { shui: 3 } },
+          { t: "评估自身底牌，若胜算过半便全力以赴", w: { jin: 3 } },
+          { t: "宁可错过也不愿拿现有的安稳去冒险", w: { tu: 3 } },
+          { t: "静观其变，往往等风波平息后反而捡到最大便宜", w: { mu: 2 }, s: { shi: 2 } }
+        ]
+      },
+      {
+        q: "22. 下列哪种古典诗词意境最让你心驰神往？",
+        opts: [
+          { t: "“十步杀一人，千里不留行。”", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "“采菊东篱下，悠然见南山。”", w: { mu: 3 }, s: { yao: 1 } },
+          { t: "“大江东去，浪淘尽，千古风流人物。”", w: { shui: 2 }, s: { shi: 2 } },
+          { t: "“大鹏一日同风起，扶摇直上九万里。”", w: { huo: 2, mu: 2 }, s: { kong: 1 } },
+          { t: "“安得广厦千万间，大庇天下寒士俱欢颜。”", w: { tu: 3 } }
+        ]
+      },
+      {
+        q: "23. 当身边人都对某件事习以为常时，你常常会？",
+        opts: [
+          { t: "忍不住思考：如果把这一切颠倒过来会怎样？", w: { shui: 2, jin: 1 }, s: { kong: 1 } },
+          { t: "安于这份日常的烟火气，觉得平淡便是真", w: { tu: 3 } },
+          { t: "敏锐察觉其中隐藏的效率漏洞并想办法改进", w: { jin: 3 } },
+          { t: "用热情去感染大家，为平淡生活制造新鲜感", w: { huo: 3 } },
+          { t: "默默照料好身边每个人的小情绪与小需求", w: { mu: 3 } }
+        ]
+      },
+      {
+        q: "24. 倘若要你镇守一方秘境，你会选择哪种地形作为道场？",
+        opts: [
+          { t: "终年云雾缭绕、悬于九天之上的孤绝悬崖", w: { jin: 2 }, s: { kong: 2, jian: 1 } },
+          { t: "灵泉涌动、奇花异草遍地的幽深山谷", w: { mu: 3 }, s: { yao: 2 } },
+          { t: "暗流交错、终年不见天日的地底寒渊", w: { shui: 3 }, s: { xuanyin: 2 } },
+          { t: "地火升腾、赤霞漫天的火山之巅", w: { huo: 3 }, s: { xuanyang: 2 } },
+          { t: "四通八达、汇聚天下灵脉的平原古城", w: { tu: 2, jin: 1, mu: 1, shui: 1, huo: 1 }, s: { dao: 2 } }
+        ]
+      },
+      {
+        q: "25. 最后一个问题：若仙途漫漫终有尽头，你修行的终极执念是什么？",
+        opts: [
+          { t: "手中之刃可护心中之人，亦可斩尽世间不平", w: { jin: 3 }, s: { jian: 2 } },
+          { t: "参透生死枯荣，令所珍视的一切永葆生机", w: { mu: 3 }, s: { yao: 2 } },
+          { t: "超脱时空枷锁，做天地间最逍遥的旁观者", w: { shui: 1 }, s: { kong: 2, shi: 2 } },
+          { t: "以凡人之躯比肩神明，燃尽自我亦要照亮长夜", w: { huo: 3 }, s: { xuanyang: 2 } },
+          { t: "纳百川而成沧海，与天地万物合而为一", w: { tu: 2, jin: 1, mu: 1, shui: 1, huo: 1 }, s: { dao: 3 } }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+
+    const introScreen = document.getElementById("intro-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    function startQuiz() {
+      introScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      currentIdx = 0;
+      userAnswers.fill(null);
+      renderQuestion();
+    }
+
+    function restartQuiz() {
+      resultScreen.classList.add("hidden");
+      introScreen.classList.remove("hidden");
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      const total = questions.length;
+      document.getElementById("q-counter").textContent = `第 ${currentIdx + 1} / ${total} 问`;
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+      document.getElementById("q-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      document.getElementById("q-title").textContent = item.q;
+
+      const listEl = document.getElementById("options-list");
+      listEl.innerHTML = "";
+      const prefixes = ["甲", "乙", "丙", "丁", "戊"];
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-item" + (userAnswers[currentIdx] === idx ? " selected" : "");
+        btn.innerHTML = `<span class="opt-prefix">${prefixes[idx]}、</span><span>${opt.t}</span>`;
+        btn.onclick = () => selectOption(idx);
+        listEl.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").disabled = currentIdx === 0;
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion();
+
+      setTimeout(() => {
+        if (currentIdx < questions.length - 1) {
+          currentIdx++;
+          renderQuestion();
+        } else {
+          calculateAndShowResult();
+        }
+      }, 220);
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function calculateAndShowResult() {
+      const w = { jin: 0, mu: 0, shui: 0, huo: 0, tu: 0 };
+      const s = { jian: 0, yao: 0, xuanyin: 0, xuanyang: 0, kong: 0, shi: 0, dao: 0 };
+
+      userAnswers.forEach((ansIdx, qIdx) => {
+        if (ansIdx === null) return;
+        const chosen = questions[qIdx].opts[ansIdx];
+        if (chosen.w) {
+          for (let k in chosen.w) w[k] += chosen.w[k];
+        }
+        if (chosen.s) {
+          for (let k in chosen.s) s[k] += chosen.s[k];
+        }
+      });
+
+      const elemNames = { jin: "金", mu: "木", shui: "水", huo: "火", tu: "土" };
+      const entries = Object.entries(w).sort((a, b) => b[1] - a[1]);
+      const maxVal = entries[0][1];
+      const minVal = entries[4][1];
+
+      // 判定有效显化属性（达到最高分55%以上的属性视为显化）
+      const active = entries.filter(e => e[1] >= maxVal * 0.55 && e[1] > 0);
+      const activeKeys = active.map(e => e[0]);
+
+      let quality = "";
+      let rootName = "";
+      let tagline = "";
+      let desc = "";
+
+      // 1. 优先判定特殊灵根（隐藏道韵极高或单属性极致异变）
+      if (s.dao >= 12 && (maxVal - minVal <= 10)) {
+        quality = "【特殊灵根 · 万古无双】";
+        rootName = "先天道体";
+        tagline = "五行全兼容 · 万法皆通，天道化身";
+        desc = "测灵石五色神光交融而不相克，化作混沌紫气直冲云霄！你的心境圆融通透，五行属性完美兼容，毫无驳杂滞涩之感。修行路上几乎不存在属性壁垒，任何功法神通一学即会，乃万古难遇的传说级道体。";
+      } else if (s.kong >= 11 && s.kong >= s.shi) {
+        quality = "【特殊灵根 · 执掌虚空】";
+        rootName = "空灵根";
+        tagline = "空间属性 · 咫尺天涯，乾坤挪移";
+        desc = "测灵石周围虚空微微扭曲，隐现星辰银辉！你不拘泥于世俗框架，神识敏锐超脱物外，天然与空间法则共鸣。日后无论是身法遁术、开辟随身洞府，还是撕裂虚空破阵，皆如探囊取物。";
+      } else if (s.shi >= 11) {
+        quality = "【特殊灵根 · 窥探光阴】";
+        rootName = "时灵根";
+        tagline = "时间属性 · 刹那永恒，因果难沾";
+        desc = "测灵石表面浮现古老沙漏虚影，灵气流速骤然变幻！你对世事变迁有着超越常人的洞察与耐心，神魂契合光阴长河。修炼之时可借时间流速事半功倍，对敌时更可令对手陷入光阴迟滞之境。";
+      } else if (entries[0][0] === "jin" && s.jian >= 10 && active.length <= 2) {
+        quality = "【特殊灵根 · 极致异化】";
+        rootName = "剑灵根";
+        tagline = "单一金属性极致变异 · 天生剑心，一剑破万法";
+        desc = "测灵石发出一声清越剑鸣，一道纯粹无匹的庚金剑气直贯穹顶！你性格果决纯粹，宁折不弯，金属性灵力已发生极致异变。持剑在手便战力倍增，同阶之中攻伐第一，最宜走杀伐果断的无上剑道。";
+      } else if (entries[0][0] === "mu" && s.yao >= 10 && active.length <= 2) {
+        quality = "【特殊灵根 · 极致异化】";
+        rootName = "药灵根";
+        tagline = "单一木属性极致变异 · 百草亲和，丹道无双";
+        desc = "测灵石瞬间绽放出翠绿灵光，方圆十丈灵草无风自动！你生机纯粹、心地温润，木属性灵气已蜕变为极致药灵之体。万毒不侵，对天地灵药有着天然的亲和与感应，乃宗门争相供奉的绝世丹道奇才。";
+      } else if (entries[0][0] === "shui" && s.xuanyin >= 9 && active.length <= 2) {
+        quality = "【特殊灵根 · 极致异化】";
+        rootName = "玄阴灵根";
+        tagline = "单一水属性极致变异 · 至阴寒髓，神识通幽";
+        desc = "测灵石凝结出一层幽紫寒霜，周围灵气瞬间沉静如渊！你的水属性灵根已淬炼为至纯玄阴之体，神识强大且心思缜密，修炼阴寒、隐匿与幻术类神通威力倍增，越到高阶越显深不可测。";
+      } else if (entries[0][0] === "huo" && s.xuanyang >= 9 && active.length <= 2) {
+        quality = "【特殊灵根 · 极致异化】";
+        rootName = "玄阳灵根";
+        tagline = "单一火属性极致变异 · 至阳真火，焚尽八荒";
+        desc = "测灵石迸发出耀眼赤金烈焰，热浪滚滚却纯粹无垢！你的火属性灵根已升华为至刚至阳的玄阳道火，一切邪祟阴霾皆无法近身，无论是炼器还是正面破敌，皆具毁天灭地之威。";
+      } 
+      // 2. 判定稀有变异灵根（天灵根级）
+      else if (active.length === 2 && activeKeys.includes("mu") && activeKeys.includes("huo")) {
+        quality = "【天灵根 · 稀有变异】";
+        rootName = "风灵根";
+        tagline = "木火系变异 · 疾行无影，逍遥自在";
+        desc = "木生火势，化作九天罡风！测灵石青赤二气交缠旋转，化作一道凌厉旋风。你兼具木的灵动与火的果敢，身法与攻速冠绝同阶，来去如风，最擅游走奇袭与逍遥御风之道。";
+      } else if (active.length === 2 && activeKeys.includes("jin") && activeKeys.includes("shui")) {
+        quality = "【天灵根 · 稀有变异】";
+        rootName = "雷灵根";
+        tagline = "金水系变异 · 执掌天罚，至刚至猛";
+        desc = "金水相激，引动九霄神雷！测灵石内紫电炸响，锋芒毕露。你既有金的锐利决断，又有水的通透智谋，雷法专克天下邪祟与防御法宝，战斗风格霸道绝伦。";
+      } else if (active.length === 2 && activeKeys.includes("shui") && activeKeys.includes("tu")) {
+        quality = "【天灵根 · 稀有变异】";
+        rootName = "冰灵根";
+        tagline = "水土系变异 · 极致凝滞，冰封千里";
+        desc = "水遇厚土而凝为玄冰！测灵石散发出凛冽寒气，澄澈剔透。你外冷内稳，兼具水的变化与土的沉着，既能冰封万里控场制敌，又能化作坚不可摧的玄冰壁垒。";
+      } else if (active.length === 5 && (maxVal - minVal <= 8)) {
+        quality = "【天灵根 · 稀有变异】";
+        rootName = "光灵根";
+        tagline = "五行调和 · 纯净无瑕，万法不侵";
+        desc = "五行灵气非但没有互相排斥，反而在你体内达成微妙调和，绽放出圣洁鎏金光辉！你心境澄明、正气凛然，兼具净化与增幅之能，修行路上少有心魔侵扰。";
+      } else if (active.length >= 4 && (maxVal - minVal >= 14)) {
+        quality = "【天灵根 · 稀有变异】";
+        rootName = "暗灵根";
+        tagline = "五行逆反 · 幽邃莫测，逆天而行";
+        desc = "五行灵气在你体内逆向流转，化作深邃吞噬一切光线的暗紫漩涡！你思维跳脱常理，不走寻常路，擅长隐匿、吞噬灵机与出奇制胜，虽逆天而行却潜力无穷。";
+      }
+      // 3. 判定常规五行品质阶梯（天、地、真、伪、杂）
+      else if (active.length === 1) {
+        const mainK = activeKeys[0];
+        const mapSingle = {
+          jin: ["金灵根", "锐利肃杀，无坚不摧，主攻伐与破阵", "测灵石迸发出万丈白金庚气！你的灵根纯粹无比，毫无杂色。性格果断凌厉，吸纳金系灵气速度一日千里，毫无瓶颈之忧，乃各大仙门争抢的嫡传种子。"],
+          mu: ["木灵根", "生机勃勃，绵延不绝，主疗愈与长生", "测灵石涌出浓郁青翠灵光！你的木灵根纯度极高，生机盎然，寿元远超同阶修士。不仅擅长疗伤与催生灵植，持久战中更是立于不败之地。"],
+          shui: ["水灵根", "绵长灵动，上善若水，主变化与推演", "测灵石宛如一泓深邃碧波，灵气绵延不绝！你心思细腻、应变极快，单一水灵根让你对术法变化与神识推演有着极高天赋，顺势而为即可直达巅峰。"],
+          huo: ["火灵根", "暴烈炽热，焚尽八荒，主破坏与炼器", "测灵石瞬间化作一团炽烈赤焰！你性情坦荡热烈、行动力爆表，单一火灵根赋予你同阶无敌的爆发破坏力，同时也是天生的炼器宗师苗子。"],
+          tu: ["土灵根", "厚重稳固，承载万物，主防御与阵法", "测灵石散发出沉稳厚重的玄黄之气！你踏实可靠、道心稳固，单一土灵根让你拥有冠绝同阶的防御与耐力，无论布阵还是体修皆能稳如泰山。"]
+        };
+        quality = "【天灵根 · 单一纯灵】";
+        rootName = mapSingle[mainK][0];
+        tagline = mapSingle[mainK][1];
+        desc = mapSingle[mainK][2];
+      } else if (active.length === 2) {
+        quality = "【地灵根 · 双系相辅】";
+        const n1 = elemNames[activeKeys[0]];
+        const n2 = elemNames[activeKeys[1]];
+        rootName = `${n1}${n2}双灵根`;
+        tagline = `${n1}之灵韵辅以${n2}之底色 · 资质上佳，结丹有望`;
+        desc = `测灵石亮起${n1}、${n2}两道璀璨灵芒，彼此交相辉映！你兼具${n1}属性的核心锋芒与${n2}属性的互补底蕴，修炼速度远超常人，在修真界已属万里挑一的精英奇才。`;
+      } else if (active.length === 3) {
+        quality = "【真灵根 · 三系共存】";
+        const names = activeKeys.map(k => elemNames[k]).join("");
+        rootName = `${names}三灵根`;
+        tagline = `主修${elemNames[activeKeys[0]]}道，兼顾${elemNames[activeKeys[1]]}${elemNames[activeKeys[2]]} · 根基扎实`;
+        desc = `测灵石显现${names}三色灵光，灵气运转较为顺畅。你性格多面且适应力强，虽在初期修炼速度略逊于单双灵根，但胜在功法选择面广、手段多样，只要机缘一到便可厚积薄发。`;
+      } else if (active.length === 4) {
+        quality = "【伪灵根 · 四系混杂】";
+        const names = activeKeys.map(k => elemNames[k]).join("");
+        rootName = `${names}四灵根`;
+        tagline = `主属${elemNames[activeKeys[0]]}系，四气交织 · 历练成道`;
+        desc = `测灵石泛起四色微光，五行独缺其一。你对世间万物皆有好奇心，但也容易因思虑过多而分散精力。虽灵气吸纳稍显驳杂，但修真界无数大能皆是以此资质凭借心性与奇遇逆天改命。`;
+      } else {
+        quality = "【杂灵根 · 五行混杂】";
+        rootName = `五行杂灵根（偏${elemNames[entries[0][0]]}）`;
+        tagline = "五气俱全，驳杂难纯 · 凡躯入道，心性为王";
+        desc = "测灵石五色微光同时闪烁却彼此牵制。你的性格极其丰富多元，对世界保持着全方位的感知，但五行灵气混杂导致初期吸纳较慢。若能择一门专精功法打磨心性，未必不能走出一条大巧若拙的传奇之路。";
+      }
+
+      // 渲染结果
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("res-quality").textContent = quality;
+      document.getElementById("res-title").textContent = rootName;
+      document.getElementById("res-tagline").textContent = tagline;
+      document.getElementById("res-desc").textContent = desc;
+
+      // 渲染五行条形图
+      const barColors = {
+        jin: "linear-gradient(90deg, #d4af37, #fff3b0)",
+        mu: "linear-gradient(90deg, #2d936c, #7ae582)",
+        shui: "linear-gradient(90deg, #3a86ff, #90e0ef)",
+        huo: "linear-gradient(90deg, #e63946, #ff9f1c)",
+        tu: "linear-gradient(90deg, #9c6644, #ddb892)"
+      };
+      const barLabels = {
+        jin: "金 · 攻伐",
+        mu: "木 · 生机",
+        shui: "水 · 变化",
+        huo: "火 · 炽烈",
+        tu: "土 · 稳固"
+      };
+
+      const totalScore = Object.values(w).reduce((a, b) => a + b, 0) || 1;
+      const barsContainer = document.getElementById("bars-container");
+      barsContainer.innerHTML = "";
+
+      ["jin", "mu", "shui", "huo", "tu"].forEach(k => {
+        const pct = Math.min(100, Math.round((w[k] / (maxVal || 1)) * 100));
+        const share = Math.round((w[k] / totalScore) * 100);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <span class="bar-label">${barLabels[k]}</span>
+          <div class="bar-track">
+            <div class="bar-val" style="width: ${pct}%; background: ${barColors[k]};"></div>
+          </div>
+          <span class="bar-num">${share}%</span>
+        `;
+        barsContainer.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
