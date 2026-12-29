@@ -499,12 +499,12 @@
     // 18道日常微情境题（隐蔽选项，无显性人设词）
     const QUESTIONS = [
       {
-        q: "和在意的人发消息，对方隔了大半天只回了简短的「刚忙完」，你的第一反应通常是？",
+        q: "刚认识不久的人约你一起挑礼物送共同的朋友，你更在乎哪一点？",
         options: [
-          { text: "先翻一下聊天记录，想想是不是自己上一句话说得不够好", scores: { landmine: 2, dependent: 1 } },
-          { text: "松口气觉得对方终于忙完了，然后继续去做自己手头的事", scores: { buoyancy: 2, sober: 1 } },
-          { text: "心里有点小失落，但还是回一句「辛苦啦，早点休息」", scores: { guardian: 2, melancholy: 1 } },
-          { text: "虽然有点在意，但故意也等一会儿再回一句淡淡的「哦，好的」", scores: { tsundere: 2, deepsea: 1 } }
+          { text: "挑个有点怪但很有意思的小玩意，送出去时顺便调侃两句", scores: { tsundere: 2, deepsea: 1 } },
+          { text: "对方平时随口提过的小爱好，想挑一件真正能用上的", scores: { landmine: 2, dependent: 1 } },
+          { text: "预算和实用性控制在合理范围，别太夸张也别太敷衍", scores: { buoyancy: 2, sober: 1 } },
+          { text: "包装和卡片的语气要够体面，让人看着就觉得被重视", scores: { guardian: 2, melancholy: 1 } }
         ]
       },
       {
@@ -526,14 +526,15 @@
         ]
       },
       {
-        q: "如果和关系很好的人发生了小摩擦，你平时更倾向于哪种处理方式？",
+        q: "旅途中遇到导航导错路、眼看要错过原本的安排，你通常怎么接住这个插曲？",
         options: [
-          { text: "先安静下来自己消化一下，等情绪退潮后再冷静沟通", scores: { deepsea: 2, moonlight: 1 } },
-          { text: "明明不想冷战，但就是拉不下脸先开口，只能别扭地僵着", scores: { tsundere: 2, landmine: 1 } },
-          { text: "先顾着缓和气氛，把自己的委屈往后放一放", scores: { guardian: 2, melancholy: 1 } },
-          { text: "把问题摊开看，如果原则不合就干脆各自退回合适的距离", scores: { sober: 2, buoyancy: 1 } }
+          { text: "赶紧安抚同行的人别自责，顺手找个备选方案顶上", scores: { guardian: 2, melancholy: 1 } },
+          { text: "先不急着抱怨，默默看一眼周围有没有能歇脚的地方", scores: { deepsea: 2, moonlight: 1 } },
+          { text: "直接重新算时间和成本，能赶上就赶，赶不上就换条线", scores: { sober: 2, buoyancy: 1 } },
+          { text: "嘴上忍不住吐槽两句路况，但其实心里已经认命准备改道了", scores: { tsundere: 2, landmine: 1 } }
         ]
       },
+
       {
         q: "当身边的人对你表现出很强的占有欲、总想知道你在干嘛时，你会觉得：",
         options: [
@@ -579,15 +580,17 @@
           { text: "坦然承认「哎呀刚才真尴尬」，觉得真实一点也没什么", scores: { buoyancy: 2, sober: 1 } }
         ]
       },
+          
       {
-        q: "你平时发朋友圈或分享日常时，更像是哪种风格？",
+        q: "收到一条没有上下文、只发了张模糊照片的私信，你更可能会？",
         options: [
-          { text: "经常发只有自己和少数人能看懂的碎片、歌单或奇怪的灵感", scores: { radio: 2, moonlight: 1 } },
-          { text: "很少发，就算发也大多是风景或淡淡的记录，不爱暴露真实情绪", scores: { deepsea: 2, sober: 1 } },
-          { text: "会偷偷在意某个特定的人有没有点赞，甚至为了对方改文案", scores: { landmine: 2, dependent: 1 } },
-          { text: "随心所欲，想分享快乐或吐槽的时候就发，过阵子也可能随手删掉", scores: { buoyancy: 2, flirt: 1 } }
+          { text: "随手回个表情包糊弄过去，等有空再看对方想说什么", scores: { buoyancy: 2, flirt: 1 } },
+          { text: "心里咯噔一下，立刻联想是不是自己哪里惹到对方了", scores: { landmine: 2, dependent: 1 } },
+          { text: "盯着看半天猜是不是哪个冷门梗，顺便回个同样莫名其妙的图", scores: { radio: 2, moonlight: 1 } },
+          { text: "先礼貌问一句「这是哪儿呀」，不太会顺着往下脑补太多", scores: { deepsea: 2, sober: 1 } }
         ]
       },
+
       {
         q: "如果你察觉到对方最近情绪很低落，但对方一直说「我没事」，你会？",
         options: [
