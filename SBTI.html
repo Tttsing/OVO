@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBTI 全量人格测试 · 莫兰迪绿版</title>
+  <style>
+    :root {
+      --bg: #e7ece7;
+      --bg-2: #f1f4ef;
+      --card: #f7f9f6;
+      --ink: #2c3832;
+      --muted: #66756d;
+      --accent: #6c8778;
+      --accent-dark: #546c5f;
+      --accent-soft: #dce5df;
+      --border: #ccd8d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .app {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 36px rgba(44, 56, 50, 0.08);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+    p.desc {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .progress-wrap {
+      height: 7px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .q-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button.opt {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    button.opt:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+    .btn-ghost:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .result-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    .res-code {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 1.2px;
+    }
+    .res-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 4px 0 12px;
+    }
+    .res-quote {
+      background: var(--accent-soft);
+      color: var(--ink);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .res-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .sub-scores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 12px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .btn-secondary:hover {
+      background: #cdd9d1;
+    }
+    .preview-box {
+      margin-top: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: #fff;
+      display: none;
+    }
+    .preview-box img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+    .toast {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--accent-dark);
+      min-height: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app"></div>
+
+  <script>
+    const SBTI_TYPES = {
+      IMSB:   { name: "傻者",     quote: "认真的么？我真的是傻逼么？",         desc: "内耗与自省双拉满，一句语气词能复盘三小时，嘴硬心软且极易对号入座。" },
+      "JOKE-R": { name: "小丑",   quote: "原来我们都是小丑。",                 desc: "擅长用自嘲和玩梗替全场兜底，散场后才一个人默默消化情绪。" },
+      MUM:    { name: "妈妈",     quote: "或许……我可以叫你妈妈吗……？",       desc: "操心型选手，习惯替别人叮嘱、擦屁股、安排退路，唯独忘了管自己。" },
+      MALO:   { name: "吗喽",     quote: "人生是个副本，而我只是一只吗喽。",     desc: "主打一个能动绝不废话，嘴上喊着摆烂，手上还是把活扛完了。" },
+      DEAD:   { name: "死者",     quote: "我，还活着吗？",                     desc: "电量常年低于 10%，表面已读乱回，灵魂处于随时关机状态。" },
+      ZZZZ:   { name: "装死者",   quote: "我没死，我只是在睡觉。",             desc: "缓冲与拖延大师，先用休眠隔绝压力，等死线逼近再触发爆发。" },
+      FAKE:   { name: "伪人",     quote: "已经，没有人类了。",                 desc: "社交切换极其丝滑，礼貌微笑一气呵成，真实想法藏在深水区。" },
+      OJBK:   { name: "无所谓人", quote: "我说随便，是真的随便。",             desc: "情绪波动极小，看透很多争执的性价比，能省事就省事。" },
+      CTRL:   { name: "拿捏者",   quote: "怎么样，被我拿捏了吧？",             desc: "观察力敏锐、节奏感稳，习惯在关系和局势里掌握主动权。" },
+      BOSS:   { name: "领导者",   quote: "方向盘给我，我来开。",               desc: "看不惯拖泥带水，自带拍板冲动，哪怕没被任命也想先定规矩。" },
+      GOGO:   { name: "行者",     quote: "先别管对不对，先动起来再说。",       desc: "执行力优先，边走边改，讨厌空想和无休止的纸上谈兵。" },
+      "ATM-er": { name: "送钱者", quote: "快乐可以花钱买，那我先刷为敬。",     desc: "情绪价值付费意愿极高，主打一个花钱买省心、买开心、买解脱。" },
+      "OH-NO":  { name: "哦不人", quote: "救命，怎么又出事了？",               desc: "危机感极强，对突发状况反应最快，经常提前替坏结果捏把汗。" },
+      "WOC!":   { name: "握草人", quote: "这也能行？！",                       desc: "情绪直给、惊叹号常驻，对世界荒诞度的接受度意外地高。" },
+      SHIT:   { name: "愤世者", quote: "世界是个巨大的草台班子。",           desc: "吐槽雷达全开，一眼看穿流程里的敷衍，嘴上不饶人但心里有底线。" },
+      FUCK:   { name: "草者",     quote: "算了，爱咋咋地吧。",                 desc: "发疯式解压体质，遇到离谱事直接用一句重口头禅完成情绪泄洪。" },
+      IMFW:   { name: "废物",     quote: "今天也是没能拯救世界的一天。",       desc: "对KPI和宏大叙事免疫，主打低功耗生存，快乐优先级高于一切。" },
+      MONK:   { name: "僧人",     quote: "施主，此事与我无关。",               desc: "抽离感极强，尘世喧嚣自动降噪，情绪很难在心里留过夜。" },
+      "THIN-K": { name: "思考者", quote: "已深度思考 100s。",                 desc: "万物皆可拆解，别人只看表象，你已经把五层因果链推演完了。" },
+      SOLO:   { name: "孤儿",     quote: "热闹是他们的，我只想回房间。",       desc: "边界感极强，独处是唯一回血舱，合群属于限时体验项目。" },
+      "THAN-K": { name: "感恩者", quote: "能活着已经很不错了。",               desc: "擅长在烂牌里找微光，容易满足，也最懂得给身边人递台阶。" },
+      "LOVE-R": { name: "多情者", quote: "我好像又心动了（指某首歌/某顿饭）。", desc: "感受力丰沛，不仅对人容易投入，对审美、氛围和故事也极敏感。" },
+      SEXY:   { name: "尤物",     quote: "氛围感这块，我从来没输过。",         desc: "懂得经营个人气场与审美细节，哪怕不说话也自带存在感。" },
+      POOR:   { name: "贫困者", quote: "不是不买，是账单在看着我。",         desc: "精打细算与清醒穷感并存，对性价比和隐藏成本极其敏锐。" },
+      "Dior-s": { name: "屌丝",   quote: "草根不认命，但先吃饱再说。",         desc: "接地气、抗造、幽默感强，越是在普通处境里越能整出活来。" },
+      HHHH:   { name: "哈哈怪", quote: "哈哈哈哈哈哈（其实没在笑）。",       desc: "笑声是万能缓冲垫，既能真开心，也能用连串哈哈掩饰尴尬。" },
+      DRUNK:  { name: "微醺者", quote: "没醉，我还能再聊三百回合。",         desc: "思维飘忽、松弛感拉满，灵感和胡话经常在同一秒冒出来。" }
+    };
+
+    const ALL_CODES = Object.keys(SBTI_TYPES);
+
+    // 22 道题，每题 4 个选项，覆盖全部 27 种 SBTI 结果
+    const QUESTIONS = [
+      { q: "群里突然艾特全体交材料，你的第一反应是？", opts: [
+        { label: "先慌一下，再怀疑是不是我漏看了哪条消息", s: { IMSB: 3, "OH-NO": 1 } },
+        { label: "发一排表情包顶上去，顺便问一句截止几点", s: { HHHH: 3, "JOKE-R": 1 } },
+        { label: "默默开始整理，还顺手帮别人对齐格式", s: { MUM: 3, CTRL: 1 } },
+        { label: "装没看见，等最后一分钟再说", s: { ZZZZ: 3, DEAD: 1 } }
+      ]},
+      { q: "朋友深夜找你倒苦水，你通常怎么接？", opts: [
+        { label: "立刻给方案、给建议、顺便叮嘱吃饭睡觉", s: { MUM: 3, "THAN-K": 1 } },
+        { label: "用段子把气氛拉回来，让他先笑出声", s: { "JOKE-R": 3, "Dior-s": 1 } },
+        { label: "“嗯嗯对对”，其实脑子里在想别的事", s: { MONK: 2, OJBK: 2 } },
+        { label: "拆解问题根源，顺便反思自己是不是也这样", s: { "THIN-K": 3, IMSB: 1 } }
+      ]},
+      { q: "连续社交 4 小时后，你的状态更接近？", opts: [
+        { label: "回家立刻锁门，谁敲门都不开", s: { SOLO: 3, DEAD: 1 } },
+        { label: "复盘刚才哪句话说得蠢，越想越懊恼", s: { IMSB: 3, SOLO: 1 } },
+        { label: "其实还能撑，但笑容已经变成肌肉记忆", s: { FAKE: 3, HHHH: 1 } },
+        { label: "顺手把局势收尾，确认大家都安全到家", s: { MUM: 2, CTRL: 2 } }
+      ]},
+      { q: "面对一个明显不靠谱的计划，你会？", opts: [
+        { label: "直接接管：不行，听我的改", s: { BOSS: 3, CTRL: 2 } },
+        { label: "吐槽两句当娱乐，反正最后不是我背锅", s: { SHIT: 3, "JOKE-R": 1 } },
+        { label: "先做着看，心里默默算退路", s: { "THIN-K": 2, MALO: 2 } },
+        { label: "躺平围观，等它自然翻车", s: { ZZZZ: 2, MONK: 2 } }
+      ]},
+      { q: "周末睡醒发现天快黑了，你的念头是？", opts: [
+        { label: "完了我好废，但算了先点个外卖", s: { IMFW: 3, IMSB: 1 } },
+        { label: "太好了，省了一顿晚饭钱", s: { POOR: 3, OJBK: 1 } },
+        { label: "立刻列个补救清单，把今晚安排满", s: { GOGO: 2, BOSS: 2 } },
+        { label: "继续闭眼，灵魂还没归位", s: { DEAD: 3, DRUNK: 1 } }
+      ]},
+      { q: "别人夸你“你人真好”，你心里想的是？", opts: [
+        { label: "他是不是在客气？我刚刚是不是欠了啥", s: { IMSB: 3, FAKE: 1 } },
+        { label: "那必须的，拿去吧别客气", s: { "THAN-K": 2, MUM: 2 } },
+        { label: "哦", s: { OJBK: 2, SOLO: 2 } },
+        { label: "谢谢，但下次别用这个夸我了", s: { SOLO: 2, SHIT: 1 } }
+      ]},
+      { q: "看到一件离谱到好笑的新闻，你的第一句是？", opts: [
+        { label: "握草，这也能行？！", s: { "WOC!": 3, FUCK: 1 } },
+        { label: "草台班子实锤了", s: { SHIT: 3, "Dior-s": 1 } },
+        { label: "哈哈哈哈哈哈（转发给损友）", s: { HHHH: 3, "JOKE-R": 1 } },
+        { label: "背后一定有推手，我再看看", s: { "THIN-K": 3, CTRL: 1 } }
+      ]},
+      { q: "心情不好的时候，最能让你回血的是？", opts: [
+        { label: "下单买点好东西，刷卡那一刻最爽", s: { "ATM-er": 3, SEXY: 1 } },
+        { label: "一个人待着，关掉所有通知", s: { SOLO: 3, MONK: 1 } },
+        { label: "喝点小酒/奶茶，进入微醺放空状态", s: { DRUNK: 3, IMFW: 1 } },
+        { label: "吃顿便宜但管饱的，算账最解压", s: { POOR: 2, "Dior-s": 2 } }
+      ]},
+      { q: "团队讨论卡壳半小时，你通常扮演什么角色？", opts: [
+        { label: "拍板定调：就按这个方向走", s: { BOSS: 3, GOGO: 1 } },
+        { label: "悄悄把控节奏，让每个人都顺着话往下说", s: { CTRL: 3, FAKE: 1 } },
+        { label: "先干起来再说，别光嘴上聊", s: { GOGO: 3, MALO: 1 } },
+        { label: "在角落记下各种奇葩金句", s: { DRUNK: 2, "JOKE-R": 2 } }
+      ]},
+      { q: "出门拍照或见人前，你最在意什么？", opts: [
+        { label: "整体氛围感、穿搭和光影有没有到位", s: { SEXY: 3, "LOVE-R": 1 } },
+        { label: "别出糗就行，能混过去算赢", s: { "Dior-s": 2, IMSB: 2 } },
+        { label: "顺手带点零食/纸巾，像个靠谱大管家", s: { MUM: 3, "THAN-K": 1 } },
+        { label: "其实不太想出门，但来都来了", s: { FAKE: 2, DEAD: 2 } }
+      ]},
+      { q: "遇到突发的 Bug 或意外状况，你的反应是？", opts: [
+        { label: "哦不！怎么偏偏是我撞上了", s: { "OH-NO": 3, IMSB: 1 } },
+        { label: "算了，爱咋咋地吧", s: { FUCK: 3, OJBK: 1 } },
+        { label: "先稳住，拆成 1、2、3 步排查", s: { "THIN-K": 2, CTRL: 2 } },
+        { label: "先笑两声再说，不然怕自己哭", s: { HHHH: 2, "JOKE-R": 2 } }
+      ]},
+      { q: "对你来说，最理想的假期状态是？", opts: [
+        { label: "什么都不想，连呼吸都调成省电模式", s: { IMFW: 3, DEAD: 1 } },
+        { label: "睡到自然醒，醒了继续躺", s: { ZZZZ: 3, MONK: 1 } },
+        { label: "城市漫步 + 探店 + 拍美照", s: { SEXY: 2, "LOVE-R": 2 } },
+        { label: "做点自己喜欢的小项目，停不下来", s: { GOGO: 3, "THIN-K": 1 } }
+      ]},
+      { q: "别人跟你争论一个你觉得没意义的话题，你会？", opts: [
+        { label: "你说的都对，阿弥陀佛", s: { MONK: 3, OJBK: 2 } },
+        { label: "直接阴阳回怼，绝不吃亏", s: { SHIT: 2, FUCK: 2 } },
+        { label: "顺着他的逻辑夸两句，早点结束对话", s: { FAKE: 3, HHHH: 1 } },
+        { label: "默默记下漏洞，等关键时刻再算账", s: { CTRL: 3, "THIN-K": 1 } }
+      ]},
+      { q: "看到别人晒新买的贵价装备，你的第一念头是？", opts: [
+        { label: "我也想买！链接发我", s: { "ATM-er": 3, "LOVE-R": 1 } },
+        { label: "算了，我先看看余额够不够吃泡面", s: { POOR: 3, "Dior-s": 1 } },
+        { label: "挺好看的，但跟我没啥关系", s: { MONK: 2, SOLO: 2 } },
+        { label: "这溢价有点离谱啊", s: { SHIT: 2, "THIN-K": 2 } }
+      ]},
+      { q: "你发朋友圈/动态时，最常带哪种气质？", opts: [
+        { label: "一句很短的废话或自嘲", s: { "Dior-s": 2, IMFW: 2 } },
+        { label: "像电影截图一样的氛围感", s: { SEXY: 3, "LOVE-R": 1 } },
+        { label: "一串哈哈哈哈配奇怪角度的照片", s: { HHHH: 3, DRUNK: 1 } },
+        { label: "感谢生活、感谢朋友的小作文", s: { "THAN-K": 3, MUM: 1 } }
+      ]},
+      { q: "任务清单堆成山时，你最容易陷入哪种模式？", opts: [
+        { label: "工位战神模式：先干完再说", s: { MALO: 3, GOGO: 1 } },
+        { label: "焦虑转圈模式：哪项都不敢点开", s: { "OH-NO": 3, IMSB: 1 } },
+        { label: "假装没看见模式：先刷一小时视频", s: { ZZZZ: 3, IMFW: 1 } },
+        { label: "甩锅/统筹模式：把能分出去的全分出去", s: { BOSS: 3, CTRL: 1 } }
+      ]},
+      { q: "在一段新关系里，你通常？", opts: [
+        { label: "很容易被细节打动，脑补很多浪漫剧情", s: { "LOVE-R": 3, SEXY: 1 } },
+        { label: "表面很聊得来，其实留了很厚的防线", s: { FAKE: 3, SOLO: 1 } },
+        { label: "观察对方比表达自己多", s: { CTRL: 2, "THIN-K": 2 } },
+        { label: "直接当哥们/姐们处，主打一个真诚发疯", s: { "WOC!": 2, DRUNK: 2 } }
+      ]},
+      { q: "如果今天要选一个词形容你的精神状态，你会选？", opts: [
+        { label: "微醺上头，话特别多", s: { DRUNK: 3, "WOC!": 1 } },
+        { label: "已读乱回，灵魂出窍", s: { DEAD: 3, SOLO: 1 } },
+        { label: "无所谓了，随便吧", s: { OJBK: 3, FUCK: 1 } },
+        { label: "感恩一切，但有点困", s: { "THAN-K": 2, ZZZZ: 2 } }
+      ]},
+      { q: "面对“你以后打算怎么办”这种问题，你更倾向？", opts: [
+        { label: "已经有阶段目标和备选路线了", s: { BOSS: 2, "THIN-K": 2 } },
+        { label: "船到桥头自然直，先活过今天", s: { "THAN-K": 2, OJBK: 2 } },
+        { label: "别问，问就是还在当吗喽", s: { MALO: 3, "Dior-s": 1 } },
+        { label: "先攒钱，攒够了再说", s: { POOR: 3, "ATM-er": 1 } }
+      ]},
+      { q: "看到朋友陷入选择困难，你会？", opts: [
+        { label: "直接替他选：就这个，别犹豫", s: { BOSS: 2, GOGO: 2 } },
+        { label: "两个都买/都去，快乐最重要", s: { "ATM-er": 3, "LOVE-R": 1 } },
+        { label: "列对比表，顺便提醒风险", s: { "THIN-K": 2, "OH-NO": 2 } },
+        { label: "抛硬币吧，反正选完都会后悔", s: { "JOKE-R": 2, FUCK: 2 } }
+      ]},
+      { q: "一天结束躺上床时，你最常闪过的念头是？", opts: [
+        { label: "我刚刚那句话是不是太蠢了", s: { IMSB: 3, "OH-NO": 1 } },
+        { label: "今天居然没花太多钱，赚了", s: { POOR: 3, MONK: 1 } },
+        { label: "明天一定要早起（然后并没有）", s: { ZZZZ: 2, IMFW: 2 } },
+        { label: "好困，但脑子还在转", s: { DRUNK: 2, DEAD: 2 } }
+      ]},
+      { q: "测试快结束了，你现在最想？", opts: [
+        { label: "截图发群里看大家笑话", s: { "JOKE-R": 2, HHHH: 2 } },
+        { label: "看看是不是又测出离谱结果，顺便骂一句", s: { "WOC!": 2, FUCK: 2 } },
+        { label: "认真看完解析，觉得还挺准", s: { "THIN-K": 2, "LOVE-R": 2 } },
+        { label: "测完继续去忙手头的事", s: { MALO: 2, GOGO: 2 } }
+      ]}
+    ];
+
+    let idx = 0;
+    const history = new Array(QUESTIONS.length).fill(null);
+    let lastResultText = "";
+    let lastResultData = null;
+
+    const app = document.getElementById("app");
+
+    function computeResult() {
+      const tally = {};
+      ALL_CODES.forEach(c => { tally[c] = 0; });
+
+      history.forEach(opt => {
+        if (!opt) return;
+        Object.entries(opt.s).forEach(([code, val]) => {
+          tally[code] = (tally[code] || 0) + val;
+        });
+      });
+
+      const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+      const topCode = ranked[0][0];
+      const info = SBTI_TYPES[topCode];
+      return { topCode, info, ranked, tally };
+    }
+
+    function render() {
+      if (idx < QUESTIONS.length) {
+        const item = QUESTIONS[idx];
+        const pct = Math.round((idx / QUESTIONS.length) * 100);
+        app.innerHTML = `
+          <div class="top-bar">
+            <span class="tag">SBTI 全量 27 型 · 莫兰迪绿</span>
+            <span class="meta">第 ${idx + 1} / ${QUESTIONS.length} 题</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+          <div class="q-title">${item.q}</div>
+          <div class="options">
+            ${item.opts.map((o, i) => `<button class="opt" onclick="choose(${i})">${o.label}</button>`).join("")}
+          </div>
+          <div class="nav">
+            <button class="btn-ghost" onclick="back()" ${idx === 0 ? "disabled" : ""}>返回上一题</button>
+            <span>共 22 题 · 本地计分</span>
+          </div>
+        `;
+      } else {
+        const data = computeResult();
+        lastResultData = data;
+        const { topCode, info, ranked } = data;
+        const top3 = ranked.slice(0, 3);
+        lastResultText = `【SBTI 人格测试】${topCode}（${info.name}）\n“${info.quote}”\n${info.desc}`;
+
+        app.innerHTML = `
+          <div class="top-bar">
+            <span class="tag">测试完成 · 22 题全量匹配</span>
+            <span class="meta">SBTI / IMSB</span>
+          </div>
+          <div class="result-card">
+            <div class="res-code">${topCode}</div>
+            <div class="res-name">${info.name}</div>
+            <div class="res-quote">“${info.quote}”</div>
+            <div class="res-body">${info.desc}</div>
+            <div class="sub-scores">
+              ${top3.map(([code, score]) => `<span class="chip">${code} · ${SBTI_TYPES[code].name} (${score}分)</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-secondary" onclick="copyResult()">复制结果</button>
+            <button class="btn-secondary" onclick="makeCard()">生成/下载结果卡</button>
+          </div>
+          <button class="btn-primary" onclick="restart()">重新测试</button>
+          <div class="nav">
+            <button class="btn-ghost" onclick="back()">返回上一题</button>
+            <span>支持截图或保存 PNG</span>
+          </div>
+          <div class="toast" id="toast"></div>
+          <div class="preview-box" id="previewBox">
+            <img id="cardImg" alt="结果卡预览" />
+          </div>
+        `;
+      }
+    }
+
+    function setToast(msg) {
+      const el = document.getElementById("toast");
+      if (el) el.textContent = msg;
+    }
+
+    window.choose = function(i) {
+      history[idx] = QUESTIONS[idx].opts[i];
+      idx++;
+      render();
+    };
+
+    window.back = function() {
+      if (idx > 0) {
+        idx--;
+        render();
+      }
+    };
+
+    window.restart = function() {
+      idx = 0;
+      for (let i = 0; i < history.length; i++) history[i] = null;
+      lastResultData = null;
+      render();
+    };
+
+    window.copyResult = async function() {
+      try {
+        await navigator.clipboard.writeText(lastResultText);
+        setToast("已复制结果文案，去群里或朋友圈发疯吧！");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = lastResultText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        setToast("已复制结果文案！");
+      }
+    };
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = text.split("");
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && line !== "") {
+          ctx.fillText(line, x, curY);
+          line = chars[i];
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
+    }
+
+    window.makeCard = function() {
+      if (!lastResultData) return;
+      const { topCode, info, ranked } = lastResultData;
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 1200;
+      const ctx = canvas.getContext("2d");
+
+      // 莫兰迪绿渐变背景
+      const grad = ctx.createLinearGradient(0, 0, 900, 1200);
+      grad.addColorStop(0, "#e2eae4");
+      grad.addColorStop(1, "#cfd9d2");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 900, 1200);
+
+      // 主卡片
+      ctx.fillStyle = "#f7f9f6";
+      ctx.beginPath();
+      ctx.roundRect(64, 72, 772, 1056, 36);
+      ctx.fill();
+
+      ctx.strokeStyle = "#c8d5cc";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // 标签
+      ctx.fillStyle = "#dce5df";
+      ctx.beginPath();
+      ctx.roundRect(118, 132, 320, 54, 27);
+      ctx.fill();
+      ctx.fillStyle = "#4d6458";
+      ctx.font = "600 24px sans-serif";
+      ctx.fillText("SBTI · 22题全量测试", 148, 168);
+
+      // 代码与名称
+      ctx.fillStyle = "#4b6356";
+      ctx.font = "700 96px sans-serif";
+      ctx.fillText(topCode, 118, 305);
+
+      ctx.fillStyle = "#2c3832";
+      ctx.font = "600 44px sans-serif";
+      ctx.fillText(info.name, 118, 375);
+
+      // 引号框
+      ctx.fillStyle = "#e6eee8";
+      ctx.beginPath();
+      ctx.roundRect(118, 425, 664, 150, 24);
+      ctx.fill();
+      ctx.fillStyle = "#2c3832";
+      ctx.font = "500 30px sans-serif";
+      wrapText(ctx, `“${info.quote}”`, 152, 488, 596, 46);
+
+      // 解析
+      ctx.fillStyle = "#3b4a42";
+      ctx.font = "400 32px sans-serif";
+      const nextY = wrapText(ctx, info.desc, 118, 650, 664, 52);
+
+      // 前三维度
+      ctx.fillStyle = "#66756d";
+      ctx.font = "500 24px sans-serif";
+      ctx.fillText("得分前三位参考", 118, Math.max(nextY + 50, 880));
+
+      ranked.slice(0, 3).forEach(([code, score], idxRow) => {
+        const y = Math.max(nextY + 95, 925) + idxRow * 54;
+        ctx.fillStyle = "#2c3832";
+        ctx.font = "600 26px sans-serif";
+        ctx.fillText(`${idxRow + 1}. ${code}（${SBTI_TYPES[code].name}） · ${score} 分`, 118, y);
+      });
+
+      // 底部水印
+      ctx.fillStyle = "#7c8c84";
+      ctx.font = "400 22px sans-serif";
+      ctx.fillText("OVO · 莫兰迪绿版结果卡（长按或点击下载保存）", 118, 1084);
+
+      const url = canvas.toDataURL("image/png");
+      const previewBox = document.getElementById("previewBox");
+      const img = document.getElementById("cardImg");
+      img.src = url;
+      previewBox.style.display = "block";
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `SBTI-${topCode}.png`;
+      link.click();
+
+      setToast("结果卡已生成并触发下载，手机端也可直接长按上方图片保存！");
+    };
+
+    render();
+  </script>
+</body>
+</html>
