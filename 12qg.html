@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十二系情感人格测试</title>
+  <style>
+    :root {
+      /* 莫兰迪暖黄色系配色 */
+      --bg-gradient-1: #F7F3E8;
+      --bg-gradient-2: #EFE7D3;
+      --card-bg: rgba(255, 253, 247, 0.92);
+      --primary: #B5935A;        /* 莫兰迪姜黄 */
+      --primary-hover: #9E7D46;
+      --primary-soft: #EFE6D1;   /* 浅奶油黄 */
+      --accent: #D6BE8A;         /* 柔雾浅金 */
+      --text-main: #4A4235;      /* 暖深褐文字 */
+      --text-sub: #7D725F;       /* 柔和灰褐 */
+      --border: #E5DCC8;
+      --shadow: 0 12px 32px rgba(125, 106, 72, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(145deg, var(--bg-gradient-1), var(--bg-gradient-2));
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 32px 26px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 封面页 */
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-desc {
+      color: var(--text-sub);
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+
+    .intro-tips {
+      background: #FBF7EC;
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    /* 答题页 */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFEFA;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #FAF5E8;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #FAF5E8;
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* 结果页 */
+    .result-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 22px;
+    }
+
+    .result-label {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-sub-tag {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .result-section {
+      background: #FBF7EC;
+      border: 1px solid #EAE1CC;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .result-section h3 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-section p {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .bars-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .bar-name {
+      width: 58px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: #EAE1CC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .bar-fill.top {
+      background: #9E7D46;
+    }
+
+    .bar-fill.other {
+      background: var(--accent);
+    }
+
+    .bar-pct {
+      width: 36px;
+      text-align: right;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: var(--primary-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #E6DAC0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 封面页 -->
+    <section id="intro-screen" class="screen active">
+      <span class="badge">PERSONALITY QUIZ · 18 QUESTIONS</span>
+      <h1>十二系情感人格测试</h1>
+      <p class="intro-desc">
+        在靠近、沉默、期待与退缩之间，每个人都有自己独特的温差与引力。这里没有对错或好坏，只有你在亲密关系与日常相处中，最真实的本能底色。
+      </p>
+      <div class="intro-tips">
+        请凭第一直觉选择最贴近你平时反应的一项。答题过程中随时可以点击「返回上一题」修改答案。
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">开始测试</button>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="quiz-screen" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-text">第 1 / 18 题</span>
+          <span id="progress-pct">6%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+      <div class="options-list" id="options-list"></div>
+
+      <div class="nav-bar">
+        <button class="btn-ghost" id="prev-btn" onclick="goPrev()">← 返回上一题</button>
+        <span style="font-size:12.5px; color:var(--text-sub);">点击选项自动进入下一题</span>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="result-screen" class="screen">
+      <div class="result-header">
+        <div class="result-label">你的核心情感底色是</div>
+        <div class="result-title" id="res-main-name"></div>
+        <div class="result-sub-tag" id="res-sub-name"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>核心气质解读</h3>
+        <p id="res-desc"></p>
+      </div>
+
+      <div class="result-section">
+        <h3>在关系里的隐蔽习惯</h3>
+        <p id="res-habit"></p>
+      </div>
+
+      <div class="result-section">
+        <h3>合拍频率 & 相处建议</h3>
+        <p id="res-match"></p>
+      </div>
+
+      <div class="result-section">
+        <h3>十二系占比分布</h3>
+        <div class="bars-wrap" id="res-bars"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-secondary" onclick="restartQuiz()">重新测试</button>
+        <button class="btn-primary" style="flex:1;" onclick="copyResult()">复制结果文字</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 十二系类型定义
+    const TYPES = {
+      gravity: {
+        name: "重力系",
+        desc: "你的情感像沉稳的引力，一旦认定了某个人或某段关系，就会自然地把重心放上去。你不太擅长轻飘飘的试探，更看重长期的确定感、共同的未来和彼此不可替代的重量。",
+        habit: "嘴上未必天天说甜言蜜语，但会在心里默默规划很多‘以后’。如果察觉到对方的态度变得敷衍或不确定，你会比自己想象中更快陷入沉默和失落。",
+        match: "与「守护系」「深海系」相处会很踏实；和需要大量个人空间的「浮力系」在一起时，试着先留出一点呼吸感，反而会让引力更长久。"
+      },
+      buoyancy: {
+        name: "浮力系",
+        desc: "你像水面上的阳光和浮标，天生讨厌被紧紧捆绑或过度索取。你喜欢轻松、平等、留有余地的相处方式——想靠近的时候可以聊到深夜，需要独处时也能各自安好。",
+        habit: "一旦感觉到某种关系开始变得沉重、带有道德压力或强行绑定，你的第一本能是悄悄往后退半步，给自己留出喘息的缝隙。",
+        match: "和「清醒系」「电波系」很容易玩到一起；如果遇到特别粘人的对象，提前温和地表达‘我不是冷淡，只是需要一点自己的时间’会少很多误会。"
+      },
+      radio: {
+        name: "电波系",
+        desc: "你的世界有自己独特的接收频率。比起按部就班的寒暄和世俗标准，你更在意两个人能不能聊到一个没人听懂的冷笑话，或者对同一首歌产生奇妙的共鸣。",
+        habit: "对不感兴趣的话题很难勉强敷衍，但一旦遇到对上频道的人，脑海里的灵感和分享欲就会瞬间打开，甚至不太在乎外人怎么看你们的相处模式。",
+        match: "和「浮力系」「月光系」往往能碰撞出意想不到的默契；日常里偶尔给偏务实的伙伴一点直接的回应，能避免对方觉得‘猜不透你’。"
+      },
+      deepsea: {
+        name: "深海系",
+        desc: "表面看去，你总是平静、克制、情绪稳定，很少把脆弱或强烈的渴望直接摊开在桌面。但你的感情其实藏得很深，需要极长的时间和足够的安全感，才会让人看见水面之下的波澜。",
+        habit: "即使心里已经翻江倒海，发出去的消息也往往只有简短的一句。你习惯自己消化委屈，只有在极度信任的人面前，才会卸下那层冷静的外壳。",
+        match: "适合与有耐心的「重力系」「守护系」同行；试着把心里 100 分的在意说出来哪怕 30 分，对方会更容易接住你的心意。"
+      },
+      moonlight: {
+        name: "月光系",
+        desc: "你温柔、细腻、很有分寸感，让人和你相处时像吹到微凉的晚风一样舒服。你总是很懂得照顾对方的体面，但心里始终保留着一块谁也进不去的安静角落。",
+        habit: "哪怕已经走得很近，你依然会下意识维持着‘刚刚好的距离’。你很少失控，也很难彻底依赖一个人，仿佛随时都能体面地退回自己的轨道。",
+        match: "与「电波系」「清醒系」相处会格外舒服；偶尔允许自己有一点‘不那么得体’的小脾气，反而能让关系变得更真实有温度。"
+      },
+      landmine: {
+        name: "地雷系",
+        desc: "你的情感雷达极其敏锐，能瞬间捕捉到语气里最细微的冷淡和变化。你爱得热烈而赤诚，但内心也非常渴望被持续确认、被坚定地偏爱，害怕被忽略和抛下。",
+        habit: "对方晚回消息的几十分钟里，你脑海里可能已经闪过了好几种最坏的可能。有时候说出的反话或突然的冷战，其实只是在笨拙地试探‘你到底在不在乎我’。",
+        match: "「守护系」的稳定兜底和耐心回应最能安抚你；在情绪上涌时，试着直接说‘我刚才有点不安’，比试探更容易换来拥抱。"
+      },
+      melancholy: {
+        name: "郁娇系",
+        desc: "你的情绪底色偏柔软低落，心里同时住着‘很想被彻底理解’和‘怕自己太麻烦对方’两种声音。你极其珍惜温柔，却又常常在获得温柔时感到一丝隐秘的不安。",
+        habit: "难过时很少主动倾诉，更习惯缩回壳里悄悄写点什么或发呆，却又在内心深处暗暗期待，有谁能不用你开口就察觉到你的低落。",
+        match: "和细腻的「月光系」或温暖的「守护系」在一起会比较安心；试着相信自己并不是别人的负担，你的真实情绪同样值得被认真对待。"
+      },
+      tsundere: {
+        name: "傲沉系",
+        desc: "你有着很强的自尊心和保护色，越是在意、越是心软，表面上反而越容易显得别扭或冷淡。你不想轻易暴露自己的软肋，仿佛先低头或先直白表达喜欢就会输掉一样。",
+        habit: "明明心里已经原谅了，或者其实很想念对方，嘴上说出来的却还是淡淡的吐槽或‘随便你’。只有事后回头看，才会发现自己一直在用别扭的方式守护对方。",
+        match: "能看穿你口是心非的「守护系」或直爽的「浮力系」很适合你；偶尔卸下一点防御，坦率地说一句‘其实我挺想你的’，会有意想不到的效果。"
+      },
+      sober: {
+        name: "清醒系",
+        desc: "你像一个温和但极度理智的旁观者。即便在最心动的时刻，你心里依然留着一根衡量尺度——你们的节奏合不合拍、这段关系会不会消耗自己、长远来看是否值得投入。",
+        habit: "你很少为了取悦别人而委屈自己。一旦发现某些问题反复沟通却没有改变，你能比绝大多数人更冷静地权衡利弊，并体面地及时止损。",
+        match: "和「浮力系」「月光系」节奏高度一致；如果遇到真诚笨拙的伴侣，偶尔放下一点利弊计算，去体验纯粹的当下，也会有很棒的惊喜。"
+      },
+      guardian: {
+        name: "守护系",
+        desc: "你天生带有一种让人安心的托底感。在关系里，你常常是先注意到别人有没有吃饱、心情好不好、累不累的那一个。对你来说，爱意味着承担责任和默默提供安稳的港湾。",
+        habit: "习惯把委屈和疲惫往后放，先去安抚别人的情绪。有时因为太能扛事，反而容易让身边人忽略了——其实你也会累，也需要被别人温柔地照顾。",
+        match: "与「地雷系」「郁娇系」「深海系」都有极高的互补性；别忘了把分给别人的关心，也匀出至少一半留给每天努力的自己。"
+      },
+      dependent: {
+        name: "依赖系",
+        desc: "你在关系里非常投入，很容易把自己的日常情绪和开心与否，系在重要之人的回应上。对方的早安、语气、一个小表情，都能直接点亮或左右你一整天的心情。",
+        habit: "一旦有了特别信任的人，就什么小事都想第一时间分享给对方，遇到决定也下意识想听对方的意见。独自待着的时候，容易感到空落落的。",
+        match: "「守护系」「重力系」能给你最想要的安全感；日常里慢慢培养一两件只属于自己的小爱好，会让你的心情锚点变得更稳。"
+      },
+      flirt: {
+        name: "轻浮系",
+        desc: "你很擅长制造轻松、愉悦、令人心跳加速的互动氛围，懂得用恰到好处的玩笑和回应拉近距离。但当关系真的要走向沉重的承诺和责任时，你的本能是轻轻滑开。",
+        habit: "享受当下暧昧不明、没有负担的快乐，觉得‘顺其自然就很好’。一旦对方开始追问‘我们到底是什么关系’或要求排他性的未来，你就会下意识想逃。",
+        match: "和同样注重当下体验的「浮力系」相处会很轻松；如果真的遇到让你不想再躲闪的人，试着停下来诚实地面对一次自己的心意吧。"
+      }
+    };
+
+    // 18道日常微情境题（隐蔽选项，无显性人设词）
+    const QUESTIONS = [
+      {
+        q: "和在意的人发消息，对方隔了大半天只回了简短的「刚忙完」，你的第一反应通常是？",
+        options: [
+          { text: "先翻一下聊天记录，想想是不是自己上一句话说得不够好", scores: { landmine: 2, dependent: 1 } },
+          { text: "松口气觉得对方终于忙完了，然后继续去做自己手头的事", scores: { buoyancy: 2, sober: 1 } },
+          { text: "心里有点小失落，但还是回一句「辛苦啦，早点休息」", scores: { guardian: 2, melancholy: 1 } },
+          { text: "虽然有点在意，但故意也等一会儿再回一句淡淡的「哦，好的」", scores: { tsundere: 2, deepsea: 1 } }
+        ]
+      },
+      {
+        q: "周末临时被取消了原本期待已久的见面，你会怎么度过剩下的时间？",
+        options: [
+          { text: "正好换上睡衣瘫着，按自己的节奏刷剧或出门散步", scores: { buoyancy: 2, moonlight: 1 } },
+          { text: "嘴上说「没事刚好休息」，其实心里一直有点空落落的", scores: { melancholy: 2, gravity: 1 } },
+          { text: "立刻开始重新规划自己的时间，觉得没必要为变数影响心情", scores: { sober: 2, deepsea: 1 } },
+          { text: "忍不住多看几次手机，想确认对方到底有没有在乎我的失落", scores: { dependent: 2, landmine: 1 } }
+        ]
+      },
+      {
+        q: "在一段刚开始的关系里，什么瞬间最容易让你突然「上头」或心动？",
+        options: [
+          { text: "聊到某个冷门奇怪的话题时，对方居然瞬间接住了我的梗", scores: { radio: 2, flirt: 1 } },
+          { text: "注意到我没说出口的小细节，比如顺手递来温水或记住我的习惯", scores: { gravity: 2, dependent: 1 } },
+          { text: "说话风趣、氛围轻松，每次聊天都像在玩一场没有负担的游戏", scores: { flirt: 2, buoyancy: 1 } },
+          { text: "情绪稳定、有自己的人生节奏，让人觉得待在旁边很安心", scores: { moonlight: 2, sober: 1 } }
+        ]
+      },
+      {
+        q: "如果和关系很好的人发生了小摩擦，你平时更倾向于哪种处理方式？",
+        options: [
+          { text: "先安静下来自己消化一下，等情绪退潮后再冷静沟通", scores: { deepsea: 2, moonlight: 1 } },
+          { text: "明明不想冷战，但就是拉不下脸先开口，只能别扭地僵着", scores: { tsundere: 2, landmine: 1 } },
+          { text: "先顾着缓和气氛，把自己的委屈往后放一放", scores: { guardian: 2, melancholy: 1 } },
+          { text: "把问题摊开看，如果原则不合就干脆各自退回合适的距离", scores: { sober: 2, buoyancy: 1 } }
+        ]
+      },
+      {
+        q: "当身边的人对你表现出很强的占有欲、总想知道你在干嘛时，你会觉得：",
+        options: [
+          { text: "虽然有点麻烦，但心底反而觉得自己是被牢牢在乎着的", scores: { dependent: 2, landmine: 1 } },
+          { text: "挺暖心的，只要对方也是认真的，我也愿意交出同样分量的真诚", scores: { gravity: 2, guardian: 1 } },
+          { text: "瞬间有点透不过气，会本能地想关掉手机消失半天", scores: { buoyancy: 2, flirt: 1 } },
+          { text: "表面配合着回复，心里却已经悄悄拉开了一道防线", scores: { moonlight: 2, deepsea: 1 } }
+        ]
+      },
+      {
+        q: "在深夜突然感到一阵莫名的情绪低落时，你最希望发生什么？",
+        options: [
+          { text: "什么都不用解释，戴上耳机听歌，安静地待在自己的世界里", scores: { deepsea: 2, moonlight: 1 } },
+          { text: "有个人不用我开口，就能敏锐地发来一句「今天是不是累了」", scores: { melancholy: 2, landmine: 1 } },
+          { text: "直接找最信任的人打个电话或吐槽，听见对方的声音就安心了", scores: { dependent: 2, gravity: 1 } },
+          { text: "聊点天马行空的废话或去吃顿宵夜，把情绪轻轻带过去", scores: { radio: 2, flirt: 1 } }
+        ]
+      },
+      {
+        q: "对于「长久的承诺」这件事，你内心最真实的想法更接近哪一句？",
+        options: [
+          { text: "既然说了就要算数，哪怕需要磨合，也希望能稳稳走下去", scores: { gravity: 2, guardian: 1 } },
+          { text: "未来变量太多了，当下相处开心、没有负担才最重要", scores: { flirt: 2, buoyancy: 1 } },
+          { text: "承诺听起来很动人，但比起嘴上说的，我更看实际行动和匹配度", scores: { sober: 2, deepsea: 1 } },
+          { text: "既渴望被坚定地选择，又怕自己不够好、撑不起那么重的期待", scores: { melancholy: 2, dependent: 1 } }
+        ]
+      },
+      {
+        q: "和朋友出去聚会，大家聊得很热闹但你插不上话时，你通常会？",
+        options: [
+          { text: "安静地吃东西听着，眼神温和地附和，其实神游在自己的思绪里", scores: { moonlight: 2, radio: 1 } },
+          { text: "默默留意谁的水杯空了、谁被冷落了，顺手照顾一下旁边的人", scores: { guardian: 2, gravity: 1 } },
+          { text: "找个机会抛一个俏皮的玩笑或新话题，把气氛重新带热", scores: { flirt: 2, radio: 1 } },
+          { text: "感觉有点不自在，早早想着散场后回家独处放松", scores: { deepsea: 2, melancholy: 1 } }
+        ]
+      },
+      {
+        q: "当你在喜欢的人面前不小心出糗或者表达了真实的脆弱时，你会：",
+        options: [
+          { text: "立刻开个玩笑掩饰过去，好像刚才什么都没发生一样", scores: { tsundere: 2, flirt: 1 } },
+          { text: "事后在被窝里反复回想，恨不得把那一幕从对方记忆里删掉", scores: { melancholy: 2, landmine: 1 } },
+          { text: "观察对方的反应，如果对方温柔接住了，心里会彻底软下来", scores: { dependent: 2, gravity: 1 } },
+          { text: "坦然承认「哎呀刚才真尴尬」，觉得真实一点也没什么", scores: { buoyancy: 2, sober: 1 } }
+        ]
+      },
+      {
+        q: "你平时发朋友圈或分享日常时，更像是哪种风格？",
+        options: [
+          { text: "经常发只有自己和少数人能看懂的碎片、歌单或奇怪的灵感", scores: { radio: 2, moonlight: 1 } },
+          { text: "很少发，就算发也大多是风景或淡淡的记录，不爱暴露真实情绪", scores: { deepsea: 2, sober: 1 } },
+          { text: "会偷偷在意某个特定的人有没有点赞，甚至为了对方改文案", scores: { landmine: 2, dependent: 1 } },
+          { text: "随心所欲，想分享快乐或吐槽的时候就发，过阵子也可能随手删掉", scores: { buoyancy: 2, flirt: 1 } }
+        ]
+      },
+      {
+        q: "如果你察觉到对方最近情绪很低落，但对方一直说「我没事」，你会？",
+        options: [
+          { text: "不追问，但悄悄把对方的需求安排好，比如买杯喜欢的饮料放旁边", scores: { guardian: 2, deepsea: 1 } },
+          { text: "有点紧张是不是自己做错了什么，忍不住小心翼翼地反复确认", scores: { landmine: 2, dependent: 1 } },
+          { text: "尊重对方的边界，发一句「需要的话我随时在」，然后留出空间", scores: { moonlight: 2, sober: 1 } },
+          { text: "嘴上吐槽对方「别硬撑了」，手脚却很诚实地陪着对方待着", scores: { tsundere: 2, gravity: 1 } }
+        ]
+      },
+      {
+        q: "在关系里，以下哪种状态最容易让你觉得「消耗很大、想逃跑」？",
+        options: [
+          { text: "对方总是不停地需要安抚，情绪像过山车一样没有尽头", scores: { sober: 2, buoyancy: 1 } },
+          { text: "对方始终态度模糊、忽冷忽热，让我永远猜不到自己在哪个位置", scores: { gravity: 2, landmine: 1 } },
+          { text: "总是我单方面在付出和兜底，累的时候连个靠一靠的人都没有", scores: { guardian: 2, melancholy: 1 } },
+          { text: "聊不到一起去，每天只剩下重复无聊的报备和世俗琐事", scores: { radio: 2, flirt: 1 } }
+        ]
+      },
+      {
+        q: "收到一份很贵的礼物或特别隆重的表白时，你的第一感受往往是？",
+        options: [
+          { text: "觉得很珍贵，同时开始认真考虑要怎么以同样真诚的方式回应", scores: { gravity: 2, guardian: 1 } },
+          { text: "表面故作镇定说「干嘛破费」，其实回家偷偷高兴了好久", scores: { tsundere: 2, dependent: 1 } },
+          { text: "心里突然有一点压力，担心自己之后无法满足对方的期待", scores: { melancholy: 2, buoyancy: 1 } },
+          { text: "保持着微笑道谢，但心里会理性地评估这段关系会不会变得太重", scores: { sober: 2, moonlight: 1 } }
+        ]
+      },
+      {
+        q: "你认为一段关系里最理想的距离感应该是怎样的？",
+        options: [
+          { text: "彼此是对方最稳固的后盾，大事小事都愿意第一时间商量", scores: { gravity: 2, guardian: 1 } },
+          { text: "像两颗各自发光的星球，有交集时温暖，分开时也各自精彩", scores: { moonlight: 2, buoyancy: 1 } },
+          { text: "不需要天天腻在一起，但只要对上眼神就能立刻懂对方的脑洞", scores: { radio: 2, deepsea: 1 } },
+          { text: "最好能随时找到彼此，被偏爱和被需要会让我觉得特别踏实", scores: { dependent: 2, landmine: 1 } }
+        ]
+      },
+      {
+        q: "如果某个人曾经让你很受伤，后来又回来找你和好，你会？",
+        options: [
+          { text: "心里其实早就软了大半，但嘴上还是会冷冷地先刁难两句", scores: { tsundere: 2, dependent: 1 } },
+          { text: "礼貌地保持距离，过去的裂痕在心里其实很难真正抹平", scores: { deepsea: 2, sober: 1 } },
+          { text: "如果对方态度足够真诚，会忍不住回想以前的好而心软原谅", scores: { melancholy: 2, gravity: 1 } },
+          { text: "觉得没必要纠缠旧账，当作普通朋友轻松聊两句也无所谓", scores: { flirt: 2, buoyancy: 1 } }
+        ]
+      },
+      {
+        q: "你平时表达「我很喜欢/很在乎你」最常采用的方式是？",
+        options: [
+          { text: "用行动默默照顾对方，记住对方随口提过的每一个小愿望", scores: { guardian: 2, gravity: 1 } },
+          { text: "分享各种奇奇怪怪的所见所闻，把对方拉进我的专属频道", scores: { radio: 2, dependent: 1 } },
+          { text: "轻轻地夸奖、开点无伤大雅的玩笑，让相处气氛变得甜而轻松", scores: { flirt: 2, moonlight: 1 } },
+          { text: "不太擅长直白说出口，反而容易用斗嘴或淡淡的关心来掩饰", scores: { tsundere: 2, deepsea: 1 } }
+        ]
+      },
+      {
+        q: "当你独自待在安静的房间里时，哪种状态最符合平时的你？",
+        options: [
+          { text: "非常享受这种没人打扰的松弛感，觉得自己怎么待着都舒服", scores: { buoyancy: 2, moonlight: 1 } },
+          { text: "脑海里容易翻出白天的小细节，反复琢磨是不是哪里没做好", scores: { melancholy: 2, landmine: 1 } },
+          { text: "会沉浸在自己的兴趣、幻想或某个小项目里，时间过得飞快", scores: { radio: 2, deepsea: 1 } },
+          { text: "安静太久会觉得有点冷清，忍不住想翻翻手机找人说说话", scores: { dependent: 2, flirt: 1 } }
+        ]
+      },
+      {
+        q: "如果给你的情感底色配一种天气，你直觉上最像哪一种？",
+        options: [
+          { text: "傍晚微凉的晴天，光线柔和、空气清爽，带着一点安静的距离", scores: { moonlight: 2, sober: 1 } },
+          { text: "雷雨前闷热的风，情绪浓烈敏感，又随时期待一场彻底的晴朗", scores: { landmine: 2, tsundere: 1 } },
+          { text: "冬日午后晒暖的阳台，踏实厚重，能让人安心靠着打个盹", scores: { gravity: 2, guardian: 1 } },
+          { text: "起雾的清晨或深蓝的海面，表面安静，底下藏着很多没说出口的温柔", scores: { deepsea: 2, melancholy: 1 } }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function startQuiz() {
+      currentIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      showScreen('quiz-screen');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+
+      document.getElementById('progress-text').textContent = `第 ${currentIdx + 1} / ${total} 题`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('question-text').textContent = q.q;
+
+      const listEl = document.getElementById('options-list');
+      listEl.innerHTML = '';
+
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn' + (answers[currentIdx] === optIdx ? ' selected' : '');
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(optIdx);
+        listEl.appendChild(btn);
+      });
+
+      document.getElementById('prev-btn').disabled = currentIdx === 0;
+    }
+
+    function selectOption(optIdx) {
+      answers[currentIdx] = optIdx;
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((b, i) => b.classList.toggle('selected', i === optIdx));
+
+      setTimeout(() => {
+        if (currentIdx < QUESTIONS.length - 1) {
+          currentIdx++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 180);
+    }
+
+    function goPrev() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const scores = {};
+      Object.keys(TYPES).forEach(k => scores[k] = 0);
+
+      answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const scoreMap = QUESTIONS[qIdx].options[optIdx].scores;
+        Object.keys(scoreMap).forEach(typeKey => {
+          scores[typeKey] += scoreMap[typeKey];
+        });
+      });
+
+      const sorted = Object.keys(scores)
+        .map(key => ({ key, score: scores[key] }))
+        .sort((a, b) => b.score - a.score);
+
+      const mainType = sorted[0];
+      const subType = sorted[1];
+      const totalScore = sorted.reduce((sum, item) => sum + item.score, 0) || 1;
+
+      document.getElementById('res-main-name').textContent = TYPES[mainType.key].name;
+      document.getElementById('res-sub-name').textContent = `辅人格：${TYPES[subType.key].name}`;
+      document.getElementById('res-desc').textContent = TYPES[mainType.key].desc;
+      document.getElementById('res-habit').textContent = TYPES[mainType.key].habit;
+      document.getElementById('res-match').textContent = TYPES[mainType.key].match;
+
+      const barsEl = document.getElementById('res-bars');
+      barsEl.innerHTML = '';
+
+      sorted.forEach((item, idx) => {
+        const pct = Math.round((item.score / totalScore) * 100);
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+          <span class="bar-name">${TYPES[item.key].name}</span>
+          <div class="bar-track">
+            <div class="bar-fill ${idx === 0 ? 'top' : (idx > 2 ? 'other' : '')}" style="width: ${pct}%;"></div>
+          </div>
+          <span class="bar-pct">${pct}%</span>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      showScreen('result-screen');
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    function copyResult() {
+      const main = document.getElementById('res-main-name').textContent;
+      const sub = document.getElementById('res-sub-name').textContent;
+      const desc = document.getElementById('res-desc').textContent;
+      const text = `我测出的十二系情感人格是：【${main}】（${sub}）\n${desc}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('结果文字已复制，可以去分享给朋友啦~');
+        });
+      } else {
+        alert('已生成结果：' + text);
+      }
+    }
+  </script>
+</body>
+</html>
